@@ -23,46 +23,8 @@
   <link rel="manifest" href="../../assets/icons/site.webmanifest" />
   <meta name="theme-color" content="#0f1115" />
 
-  <style>
-    /* Page-specific layout elements */
-    img {
-      max-width: 100%;
-      height: auto;
-    }
-
-    .project-banner {
-      position: relative;
-      height: 350px;
-      border-radius: 4px;
-      overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      margin-bottom: 30px;
-      background: #000;
-    }
-
-    .project-banner img,
-    .project-banner video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: brightness(0.7);
-    }
-
-    .project-banner-content {
-      position: absolute;
-      bottom: 30px;
-      left: 30px;
-      z-index: 2;
-      padding-right: 20px;
-    }
-
-    .pdf-embed {
-      width: 100%;
-      height: 80vh;
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      background: #000;
-    }
-  </style>
+  <meta name="description" content="Design and simulation of a FANUC aluminum pouring cell, from foundry workshop to robot and gripper selection in ROBOGUIDE." />
+  <link rel="stylesheet" href="../../assets/css/fanuc.css" />
 </head>
 
 <body class="homepage">
@@ -70,7 +32,7 @@
   <!-- App layout: fixed sidebar + main content -->
   <div class="app-layout">
 
-    <aside class="sidebar slide-up">
+    <aside class="sidebar fanuc-sidebar" data-mobile-menu-collapsed>
       <div class="profile-section">
         <a href="../index.html" style="text-decoration: none; color: inherit;">
             <span class="logo-text">SA.</span>
@@ -82,7 +44,7 @@
         <a href="../index.html" class="nav-item">
           <i class="fas fa-home"></i> Dashboard
         </a>
-        <a href="../projects.html" class="nav-item active">
+        <a href="../projects.html" class="nav-item active" aria-current="location">
           <i class="fas fa-code-branch"></i> Projects
         </a>
         <a href="../resume.html" class="nav-item">
@@ -124,56 +86,143 @@
       </div>
     </aside>
 
-    <main class="main-content">
-
-      <!-- Back to projects grid -->
-      <div class="slide-up delay-1" style="margin-bottom: 20px;">
-        <a href="../projects.html" style="color: #6b7280; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='#111827'" onmouseout="this.style.color='#7a8595'">
-          <i class="fas fa-arrow-left"></i> RETURN TO MATRIX
+    <main class="main-content fanuc-main">
+      <article class="fanuc" aria-labelledby="fanuc-title">
+        <a class="fanuc-back" href="../projects.html">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to projects
         </a>
-      </div>
 
-      <!-- Hero banner -->
-      <div class="project-banner slide-up delay-1">
-        <video autoplay muted loop playsinline aria-label="FANUC robotic casting cell">
-          <source src="../../assets/videos/projects/fanuc/presentation.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-        <div class="project-banner-content">
-          <h1 style="font-size: 2.5rem; margin: 0; color: #fff; text-shadow: 0 4px 10px rgba(0,0,0,0.8);">FANUC Robotic Casting Cell</h1>
-          <p style="margin: 10px 0 0 0; color: #cbd5e1; max-width: 700px;">
-            Automated pouring cell for aluminum foundry operations, replacing manual crucible handling with a FANUC robot.
-          </p>
-        </div>
-      </div>
+        <header class="fanuc-header">
+          <div class="fanuc-hero">
+            <div class="fanuc-hero-copy">
+              <p class="fanuc-status">Design and simulation study</p>
+              <h1 id="fanuc-title">FANUC robotic casting cell</h1>
+              <p class="fanuc-intro">How could a robot grip a hot crucible, carry it, and pour molten aluminum into a mold?</p>
+              <a class="fanuc-button" href="#simulation">
+                <i class="fas fa-play" aria-hidden="true"></i> Watch the simulation
+              </a>
+            </div>
+            <figure class="fanuc-hero-image">
+              <img src="../../assets/images/projects/fanuc/cell.webp" width="1620" height="1374" fetchpriority="high"
+                   alt="Overhead view of the cell with the FANUC robot, pickup stations, conveyor, and safety fencing">
+              <figcaption>Cell modeled in ROBOGUIDE</figcaption>
+            </figure>
+          </div>
+          <dl class="fanuc-metrics">
+            <div>
+              <dt>Target cycle time</dt>
+              <dd>&lt; 60&nbsp;s</dd>
+            </div>
+            <div>
+              <dt>Estimated cycle time in simulation</dt>
+              <dd>≈ 30&nbsp;s</dd>
+            </div>
+          </dl>
+        </header>
 
-      <div class="content-grid">
+        <section class="fanuc-section" aria-labelledby="workshop-title">
+          <h2 id="workshop-title">From the foundry workshop to the robot cell</h2>
+          <p class="fanuc-lead">In a foundry lab at Arts et Métiers, I worked on casting, machining, and inspecting a part. Handling the hot crucible and pouring by hand made me want to explore whether these steps could be automated. I modeled the mold in Fusion&nbsp;360 and integrated it into the simulated cell.</p>
+          <div class="fanuc-media-grid">
+            <figure class="fanuc-media-card">
+              <img class="fanuc-workshop" src="../../assets/images/projects/fanuc/sand-mold.webp" width="779" height="1040" loading="lazy"
+                   alt="Circular cavity in the sand mold used in the workshop">
+              <figcaption>The sand mold used in the workshop</figcaption>
+            </figure>
+            <figure class="fanuc-media-card">
+              <img src="../../assets/images/projects/fanuc/mold-cad.webp" width="1070" height="641" loading="lazy"
+                   alt="3D model of the assembled mold showing the pouring opening">
+              <figcaption>The mold modeled in Fusion&nbsp;360</figcaption>
+            </figure>
+          </div>
+        </section>
 
-        <div class="col-8 glass-panel slide-up delay-2">
-          <h2 style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; margin-bottom: 20px;">
-            <i class="fas fa-info-circle" style="color: #38bdf8; margin-right: 10px;"></i> Mission Overview
-          </h2>
-          <p>
-            The project defines and justifies a robotic cell to automate molten metal pouring in a foundry. The goal is to replace
-            manual transport of a hot crucible with a controlled FANUC robot sequence to reduce cycle time, thermal losses, and human risk,
-            while improving repeatability for aluminum casting.
-          </p>
-          <p style="margin-top: 15px; color: #374151; line-height: 1.8;">
-            <strong>Objective:</strong> design a safe, compliant, and productive cell (target &lt; 60 s per cycle, estimated ~30 s with
-            two parts per cycle), validated by simulation, risk analysis, and ROI evaluation.
-          </p>
+        <section class="fanuc-section" aria-labelledby="design-title">
+          <h2 id="design-title">Selecting the robot and sizing the gripper</h2>
+          <p class="fanuc-lead">I started with the task requirements. The robot had to reach the pickup and pouring positions with the full wrist load. The gripper had to fit the crucible, hold its weight, and account for heat exposure.</p>
+          <div class="fanuc-design-grid">
+            <section class="fanuc-card" aria-labelledby="robot-title">
+              <h3 id="robot-title">FANUC M‑20iD/25</h3>
+              <dl class="fanuc-criteria">
+                <div>
+                  <dt>Wrist load</dt>
+                  <dd>About 17&nbsp;kg for the tool, crucible, and alloy, against a nominal payload of 25&nbsp;kg. Wrist moment and inertia limits still need checking.</dd>
+                </div>
+                <div>
+                  <dt>Reach and layout</dt>
+                  <dd>I checked the pickup and pouring positions and the robot’s clearance in the simulated cell.</dd>
+                </div>
+                <div>
+                  <dt>Repeatability and accuracy</dt>
+                  <dd>The quoted ±0.02&nbsp;mm repeatability describes the spread when returning to the same position. The requirement for at most 1&nbsp;mm of absolute positioning error calls for a measurement against the target.</dd>
+                </div>
+              </dl>
+            </section>
 
-        </div>
+            <section class="fanuc-card fanuc-gripper" aria-labelledby="gripper-title">
+              <h3 id="gripper-title">Gripping a filled crucible</h3>
+              <p>I looked at a jaw opening greater than 120&nbsp;mm, the jaw geometry, and a pneumatic design with thermal protection.</p>
+              <div class="fanuc-equation">
+                <strong>2&nbsp;μ&nbsp;F<sub>n</sub> ≥ mg</strong>
+                <p>With a 9.34&nbsp;kg filled crucible, two symmetric contacts, and a friction coefficient μ of 0.1, the static model gives a minimum normal force of about <strong>458&nbsp;N per contact</strong>.</p>
+              </div>
+              <p>The final gripper choice still depends on robot acceleration, heat exposure, and the force available at the jaws.</p>
+              <figure class="fanuc-drawing">
+                <img src="../../assets/images/projects/fanuc/gripper-drawing.webp" width="1383" height="729" loading="lazy"
+                     alt="Dimensioned drawing of the Robotiq 2-Finger 200 showing encompassing and parallel grip modes">
+                <figcaption>
+                  Robotiq 2-Finger 200 drawing included in the project report.
+                  <br><a class="fanuc-drawing-link" href="../../assets/images/projects/fanuc/gripper-drawing.webp">Open the full-size drawing</a>
+                </figcaption>
+              </figure>
+            </section>
+          </div>
+        </section>
 
-        <aside class="project-tools-panel glass-panel col-4" aria-label="TOOLS AND COMPONENTS"><h3>// TOOLS AND COMPONENTS</h3><ul><li>FANUC M-20iD/25 (IP67)</li><li>ROBOTGUIDE simulation</li><li>Pneumatic gripper + thermal shield</li><li>Fusion 360 (CAD)</li></ul></aside>
+        <section id="simulation" class="fanuc-section" aria-labelledby="simulation-title" tabindex="-1">
+          <h2 id="simulation-title">Simulating the robot’s pouring sequence</h2>
+          <p class="fanuc-lead">I adapted a provided programming template to model the cycle in ROBOGUIDE. The simulation let me examine the order of the motions, the tool poses, and the clearance around the stations.</p>
+          <ol class="fanuc-sequence" role="list">
+            <li><span aria-hidden="true">01</span>Approach</li>
+            <li><span aria-hidden="true">02</span>Grip</li>
+            <li><span aria-hidden="true">03</span>Transfer</li>
+            <li><span aria-hidden="true">04</span>Pour</li>
+          </ol>
+          <div class="fanuc-sim-grid">
+            <figure class="fanuc-media-card">
+              <video controls playsinline preload="none" width="1728" height="1072"
+                     poster="../../assets/images/projects/fanuc/simulation-poster.webp" aria-label="ROBOGUIDE simulation excerpt, 10 seconds">
+                <source src="../../assets/videos/projects/fanuc/simulation-excerpt.mp4" type="video/mp4">
+                <a href="../../assets/videos/projects/fanuc/simulation-excerpt.mp4">Open the simulation video</a>
+              </video>
+              <figcaption>ROBOGUIDE excerpt · 10&nbsp;s</figcaption>
+            </figure>
+            <figure class="fanuc-media-card">
+              <img src="../../assets/images/projects/fanuc/robot-trajectory.webp" width="1119" height="749" loading="lazy"
+                   alt="Light blue robot path between the pickup stations and the mold in ROBOGUIDE">
+              <figcaption>Robot path and waypoints in the modeled cell</figcaption>
+            </figure>
+          </div>
+          <div class="fanuc-card fanuc-validation">
+            <h3>What still needs testing in the foundry</h3>
+            <ul>
+              <li>Measure heat loss during transfer and pouring.</li>
+              <li>Observe how the molten metal moves to determine transfer speed, pouring height, and tilt angle.</li>
+              <li>Measure cycle time on a physical cell and compare alternative paths.</li>
+            </ul>
+          </div>
+        </section>
 
-        <!-- Full case study embedded PDF -->
-        <div class="col-12 glass-panel slide-up delay-3" style="padding: 15px;">
-          <h2 style="margin-bottom: 20px;">Case Study PDF</h2>
-          <iframe class="pdf-embed" src="../../assets/documents/projects/fanuc/fanuc.pdf" title="FANUC Casting Cell Case Study"></iframe>
-        </div>
-
-      </div>
+        <section class="fanuc-section fanuc-resources" aria-labelledby="document-title">
+          <div>
+            <h2 id="document-title">The project at a glance</h2>
+            <p>The original one-page summary shows the CAD model, the cell, and the robot path.</p>
+          </div>
+          <a class="fanuc-button" href="../../assets/documents/projects/fanuc/fanuc.pdf">
+            <i class="fas fa-file-pdf" aria-hidden="true"></i> Open the project PDF
+          </a>
+        </section>
+      </article>
     </main>
   </div>
 

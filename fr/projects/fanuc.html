@@ -18,51 +18,13 @@
 <link href="../../assets/icons/favicon.ico" rel="icon"/>
 <link href="../../assets/icons/site.webmanifest" rel="manifest"/>
 <meta content="#0f1115" name="theme-color"/>
-<style>
-    /* Page-specific layout elements */
-    img {
-      max-width: 100%;
-      height: auto;
-    }
-
-    .project-banner {
-      position: relative;
-      height: 350px;
-      border-radius: 4px;
-      overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      margin-bottom: 30px;
-      background: #000;
-    }
-
-    .project-banner img,
-    .project-banner video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: brightness(0.7);
-    }
-
-    .project-banner-content {
-      position: absolute;
-      bottom: 30px;
-      left: 30px;
-      z-index: 2;
-      padding-right: 20px;
-    }
-
-    .pdf-embed {
-      width: 100%;
-      height: 80vh;
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      background: #000;
-    }
-  </style>
+  <meta name="description" content="Conception et simulation d’une cellule de coulée FANUC, de l’atelier de fonderie au choix du robot, de la pince et des trajectoires dans ROBOGUIDE." />
+  <link rel="stylesheet" href="../../assets/css/fanuc.css" />
 </head>
 <body class="homepage">
 <!-- App layout: fixed sidebar + main content -->
 <div class="app-layout">
-<aside class="sidebar slide-up">
+<aside class="sidebar fanuc-sidebar" data-mobile-menu-collapsed>
 <div class="profile-section">
 <a href="../index.html" style="text-decoration: none; color: inherit;">
 <span class="logo-text">SA.</span>
@@ -73,7 +35,7 @@
 <a class="nav-item" href="../index.html">
 <i class="fas fa-home"></i> Accueil
         </a>
-<a class="nav-item active" href="../projects.html">
+<a class="nav-item active" aria-current="location" href="../projects.html">
 <i class="fas fa-code-branch"></i> Projets
         </a>
 <a class="nav-item" href="../resume.html">
@@ -107,46 +69,144 @@
 <p style="opacity: 0.5; font-size: 0.75rem; margin: 0;">© 2025 Slimane AOUANOUK</p>
 </div>
 </aside>
-<main class="main-content">
-<!-- Back to projects grid -->
-<div class="slide-up delay-1" style="margin-bottom: 20px;">
-<a href="../projects.html" onmouseout="this.style.color='#7a8595'" onmouseover="this.style.color='#111827'" style="color: #6b7280; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; transition: color 0.3s;">
-<i class="fas fa-arrow-left"></i> RETOUR AUX PROJETS
+    <main class="main-content fanuc-main">
+      <article class="fanuc" aria-labelledby="fanuc-title">
+        <a class="fanuc-back" href="../projects.html">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i> Retour aux projets
         </a>
-</div>
-<!-- Hero banner -->
-<div class="project-banner slide-up delay-1">
-<video aria-label="Cellule de coulée robotisée FANUC" autoplay="" loop="" muted="" playsinline="">
-<source src="../../assets/videos/projects/fanuc/presentation.mp4" type="video/mp4"/>
-          Votre navigateur ne prend pas en charge la balise vidéo.
-        </video>
-<div class="project-banner-content">
-<h1 style="font-size: 2.5rem; margin: 0; color: #fff; text-shadow: 0 4px 10px rgba(0,0,0,0.8);">Cellule robotisée de coulée FANUC</h1>
-<p style="margin: 10px 0 0 0; color: #cbd5e1; max-width: 700px;">
-            Cellule de coulée automatisée pour les opérations de fonderie d'aluminium, remplaçant la manipulation manuelle du creuset par un robot FANUC.
-          </p>
-</div>
-</div>
-<div class="content-grid">
-<div class="col-8 glass-panel slide-up delay-2">
-<h2 style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; margin-bottom: 20px;">
-<i class="fas fa-info-circle" style="color: #38bdf8; margin-right: 10px;"></i> Aperçu de la mission
-          </h2>
-<p>
-            Le projet définit et justifie une cellule robotisée pour automatiser la coulée du métal en fusion dans une fonderie. L'objectif est de remplacer le transport manuel d'un creuset chaud par une séquence robotisée contrôlée FANUC afin de réduire le temps de cycle, les pertes thermiques et les risques humains, tout en améliorant la répétabilité de la coulée d'aluminium.
-          </p>
-<p style="margin-top: 15px; color: #374151; line-height: 1.8;">
-<strong>Objectif:</strong> concevoir une cellule sûre, conforme et productive (cible &lt; 60 s par cycle, estimée ~ 30 s avec deux pièces par cycle), validée par simulation, analyse de risque et évaluation du retour sur investissement.
-          </p>
-</div>
-<aside class="project-tools-panel glass-panel col-4" aria-label="OUTILS ET COMPOSANTS"><h3>// OUTILS ET COMPOSANTS</h3><ul><li>FANUC M-20iD/25 (IP67)</li><li>Simulation ROBOTGUIDE</li><li>Pince pneumatique + bouclier thermique</li><li>Fusion 360 (CAD)</li></ul></aside>
-<!-- Full case study embedded PDF -->
-<div class="col-12 glass-panel slide-up delay-3" style="padding: 15px;">
-<h2 style="margin-bottom: 20px;">Étude de cas PDF (EN)</h2>
-<iframe class="pdf-embed" src="../../assets/documents/projects/fanuc/fanuc.pdf" title="Étude de cas sur la cellule de coulée FANUC, en anglais"></iframe>
-</div>
-</div>
-</main>
+
+        <header class="fanuc-header">
+          <div class="fanuc-hero">
+            <div class="fanuc-hero-copy">
+              <p class="fanuc-status">Étude de conception et de simulation</p>
+              <h1 id="fanuc-title">Cellule robotisée de coulée FANUC</h1>
+              <p class="fanuc-intro">Comment automatiser la prise d’un creuset, son transport et la coulée de l’aluminium dans un moule&nbsp;?</p>
+              <a class="fanuc-button" href="#simulation">
+                <i class="fas fa-play" aria-hidden="true"></i> Voir la simulation
+              </a>
+            </div>
+            <figure class="fanuc-hero-image">
+              <img src="../../assets/images/projects/fanuc/cell.webp" width="1620" height="1374" fetchpriority="high"
+                   alt="Vue de dessus de la cellule avec le robot FANUC, les postes de prise, le convoyeur et les barrières">
+              <figcaption>Cellule modélisée dans ROBOGUIDE</figcaption>
+            </figure>
+          </div>
+          <dl class="fanuc-metrics">
+            <div>
+              <dt>Objectif par cycle</dt>
+              <dd>&lt; 60&nbsp;s</dd>
+            </div>
+            <div>
+              <dt>Cycle estimé en simulation</dt>
+              <dd>≈ 30&nbsp;s</dd>
+            </div>
+          </dl>
+        </header>
+
+        <section class="fanuc-section" aria-labelledby="workshop-title">
+          <h2 id="workshop-title">De l’atelier de fonderie à la cellule</h2>
+          <p class="fanuc-lead">Lors d’un TP de fonderie aux Arts et Métiers, j’ai travaillé sur le moulage, l’usinage et le contrôle d’une pièce. Le transport manuel du creuset chaud et le geste de coulée m’ont donné l’idée d’étudier leur automatisation. J’ai modélisé le moule dans Fusion&nbsp;360 pour l’intégrer à la cellule simulée.</p>
+          <div class="fanuc-media-grid">
+            <figure class="fanuc-media-card">
+              <img class="fanuc-workshop" src="../../assets/images/projects/fanuc/sand-mold.webp" width="779" height="1040" loading="lazy"
+                   alt="Empreinte circulaire dans le moule en sable de l’atelier">
+              <figcaption>Le moule en sable utilisé en atelier</figcaption>
+            </figure>
+            <figure class="fanuc-media-card">
+              <img src="../../assets/images/projects/fanuc/mold-cad.webp" width="1070" height="641" loading="lazy"
+                   alt="Modèle 3D du moule assemblé avec son orifice de coulée">
+              <figcaption>Le moule modélisé dans Fusion&nbsp;360</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="fanuc-section" aria-labelledby="design-title">
+          <h2 id="design-title">Choisir le robot et dimensionner la pince</h2>
+          <p class="fanuc-lead">J’ai commencé par le cahier des charges. Le robot devait atteindre les postes de prise et de coulée avec l’ensemble de la charge au poignet. La pince devait épouser le creuset, supporter son poids et tenir compte de la chaleur.</p>
+          <div class="fanuc-design-grid">
+            <section class="fanuc-card" aria-labelledby="robot-title">
+              <h3 id="robot-title">FANUC M‑20iD/25</h3>
+              <dl class="fanuc-criteria">
+                <div>
+                  <dt>Charge au poignet</dt>
+                  <dd>Environ 17&nbsp;kg pour l’outil, le creuset et l’alliage, à comparer aux 25&nbsp;kg de charge nominale. Les moments et les inerties admissibles au poignet restent à vérifier.</dd>
+                </div>
+                <div>
+                  <dt>Portée et implantation</dt>
+                  <dd>J’ai vérifié dans la cellule simulée les positions de prise et de coulée ainsi que le dégagement autour du robot.</dd>
+                </div>
+                <div>
+                  <dt>Répétabilité et précision</dt>
+                  <dd>La répétabilité indiquée de ±0,02&nbsp;mm décrit la dispersion lorsqu’on revient à une même position. L’exigence d’une erreur de positionnement absolue de 1&nbsp;mm au plus demande une mesure de l’écart à la cible.</dd>
+                </div>
+              </dl>
+            </section>
+
+            <section class="fanuc-card fanuc-gripper" aria-labelledby="gripper-title">
+              <h3 id="gripper-title">Une pince qui tient le creuset</h3>
+              <p>J’ai étudié une ouverture supérieure à 120&nbsp;mm, la géométrie des mors et une solution pneumatique avec protection thermique.</p>
+              <div class="fanuc-equation">
+                <strong>2&nbsp;μ&nbsp;F<sub>n</sub> ≥ mg</strong>
+                <p>Avec un creuset plein de 9,34&nbsp;kg, deux contacts symétriques et un coefficient de frottement μ de 0,1, la force normale minimale est d’environ <strong>458&nbsp;N par contact</strong> dans ce modèle statique.</p>
+              </div>
+              <p>Le choix final de la pince reste à confirmer en tenant compte des accélérations du robot, de la tenue à chaud et de la force disponible aux mors.</p>
+              <figure class="fanuc-drawing">
+                <img src="../../assets/images/projects/fanuc/gripper-drawing.webp" width="1383" height="729" loading="lazy"
+                     alt="Dessin coté de la pince Robotiq 2-Finger 200 montrant la prise enveloppante et la prise parallèle">
+                <figcaption>
+                  Pince Robotiq 2-Finger 200 illustrée dans le rapport d’étude.
+                  <br><a class="fanuc-drawing-link" href="../../assets/images/projects/fanuc/gripper-drawing.webp">Ouvrir le dessin en grand</a>
+                </figcaption>
+              </figure>
+            </section>
+          </div>
+        </section>
+
+        <section id="simulation" class="fanuc-section" aria-labelledby="simulation-title" tabindex="-1">
+          <h2 id="simulation-title">Du mouvement du robot à la coulée</h2>
+          <p class="fanuc-lead">J’ai adapté une trame de programmation fournie pour reproduire le cycle dans ROBOGUIDE. La simulation m’a permis d’examiner l’ordre des mouvements, les positions de l’outil et le dégagement autour des postes.</p>
+          <ol class="fanuc-sequence" role="list">
+            <li><span aria-hidden="true">01</span>Approche</li>
+            <li><span aria-hidden="true">02</span>Prise</li>
+            <li><span aria-hidden="true">03</span>Transport</li>
+            <li><span aria-hidden="true">04</span>Coulée</li>
+          </ol>
+          <div class="fanuc-sim-grid">
+            <figure class="fanuc-media-card">
+              <video controls playsinline preload="none" width="1728" height="1072"
+                     poster="../../assets/images/projects/fanuc/simulation-poster.webp" aria-label="Extrait de la simulation ROBOGUIDE, 10 secondes">
+                <source src="../../assets/videos/projects/fanuc/simulation-excerpt.mp4" type="video/mp4">
+                <a href="../../assets/videos/projects/fanuc/simulation-excerpt.mp4">Ouvrir la vidéo de simulation</a>
+              </video>
+              <figcaption>Extrait ROBOGUIDE · 10&nbsp;s</figcaption>
+            </figure>
+            <figure class="fanuc-media-card">
+              <img src="../../assets/images/projects/fanuc/robot-trajectory.webp" width="1119" height="749" loading="lazy"
+                   alt="Trajectoire en bleu clair entre les postes de prise et le moule dans ROBOGUIDE">
+              <figcaption>Trajectoire et positions de passage dans la cellule</figcaption>
+            </figure>
+          </div>
+          <div class="fanuc-card fanuc-validation">
+            <h3>Ce qu’il reste à valider en fonderie</h3>
+            <ul>
+              <li>Mesurer les pertes thermiques pendant le transport et la coulée.</li>
+              <li>Observer le mouvement du métal liquide pour choisir une vitesse de transfert, une hauteur et un angle de coulée.</li>
+              <li>Mesurer le temps de cycle sur une cellule physique et comparer les trajectoires possibles.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="fanuc-section fanuc-resources" aria-labelledby="document-title">
+          <div>
+            <h2 id="document-title">Le projet en une page</h2>
+            <p>La fiche d’origine réunit le modèle CAO, la cellule et le tracé du robot.</p>
+          </div>
+          <a class="fanuc-button" href="../../assets/documents/projects/fanuc/fanuc.pdf">
+            <i class="fas fa-file-pdf" aria-hidden="true"></i> Ouvrir la fiche PDF en anglais
+          </a>
+        </section>
+      </article>
+    </main>
 </div>
 <script src="../../assets/js/script.js?v=10"></script>
 </body>

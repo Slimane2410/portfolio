@@ -1,0 +1,429 @@
+.homepage .fanuc-main {
+  min-width: 0;
+  padding: clamp(36px, 5vw, 72px) clamp(24px, 5vw, 80px);
+}
+
+.homepage .fanuc-sidebar .mobile-menu-toggle {
+  background: #fff;
+  color: #19212a;
+}
+
+.homepage .fanuc-sidebar .nav-item[aria-current="location"] {
+  border-color: #d7dce0;
+  background: #e8ebee;
+  color: #19212a;
+}
+
+.fanuc {
+  --fanuc-ink: #19212a;
+  --fanuc-muted: #475361;
+  --fanuc-dark: #181e26;
+  --fanuc-yellow: #ffda44;
+  --fanuc-line: #d7dce0;
+  max-width: 1320px;
+  margin-inline: auto;
+  color: var(--fanuc-ink);
+}
+
+.fanuc h2,
+.fanuc h3 {
+  color: inherit;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.fanuc h2 {
+  font-size: clamp(1.75rem, 3vw, 2.65rem);
+  letter-spacing: -0.035em;
+}
+
+.fanuc h3 {
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  letter-spacing: -0.02em;
+}
+
+.homepage .fanuc p {
+  margin: 0;
+  color: var(--fanuc-muted);
+  line-height: 1.65;
+}
+
+.fanuc :is(a, video):focus-visible {
+  outline: 3px solid #006f88;
+  outline-offset: 4px;
+}
+
+.fanuc figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.fanuc img,
+.fanuc video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fanuc figcaption {
+  padding: 0.8rem 1rem;
+  color: var(--fanuc-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.fanuc-back,
+.fanuc-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-weight: 700;
+}
+
+.fanuc-back {
+  margin-bottom: 1.25rem;
+  color: var(--fanuc-muted);
+  font-size: 0.9rem;
+}
+
+.fanuc-button {
+  justify-content: center;
+  padding: 0.7rem 1rem;
+  border-radius: 0.4rem;
+  background: var(--fanuc-ink);
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+}
+
+.fanuc-button:hover {
+  background: #394654;
+  color: #fff;
+}
+
+.fanuc-header {
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--fanuc-dark);
+}
+
+.fanuc-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+
+.fanuc-hero-copy {
+  align-self: center;
+  padding: clamp(1.6rem, 3.5vw, 3.5rem);
+  color: #fff;
+}
+
+.homepage .fanuc .fanuc-status {
+  color: var(--fanuc-yellow);
+  font-size: 0.77rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.fanuc-hero h1 {
+  margin: 0.65rem 0 0.85rem;
+  color: inherit;
+  font-size: clamp(2.1rem, 3.3vw, 4.1rem);
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.homepage .fanuc .fanuc-intro {
+  max-width: 36ch;
+  color: #d9e0e6;
+}
+
+.fanuc-hero .fanuc-button {
+  margin-top: 1.3rem;
+  background: var(--fanuc-yellow);
+  color: #191b20;
+}
+
+.fanuc-hero .fanuc-button:hover {
+  background: #ffe786;
+}
+
+.fanuc-hero .fanuc-button:focus-visible {
+  outline-color: #fff;
+}
+
+.fanuc-hero-image {
+  position: relative;
+  min-height: clamp(320px, 30vw, 520px);
+  background: #111321;
+}
+
+.fanuc-hero-image img {
+  position: absolute;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 61%;
+}
+
+.fanuc-hero-image figcaption {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.35rem;
+  background: #181e26;
+  color: #fff;
+}
+
+.fanuc-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  background: var(--fanuc-yellow);
+  color: #171a20;
+}
+
+.fanuc-metrics div {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem 1.1rem;
+  padding: 1.1rem clamp(1rem, 3vw, 2.75rem);
+}
+
+.fanuc-metrics div + div {
+  border-left: 1px solid #171a2033;
+}
+
+.fanuc-metrics dt {
+  line-height: 1.35;
+  font-size: clamp(0.82rem, 1.35vw, 0.95rem);
+  font-weight: 600;
+}
+
+.fanuc-metrics dd {
+  order: -1;
+  margin: 0;
+  font: 800 clamp(1.65rem, 3vw, 2.5rem)/1 Manrope, sans-serif;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.fanuc-section {
+  margin-top: clamp(2.6rem, 6vw, 5rem);
+}
+
+.fanuc-section > h2 {
+  margin-bottom: 1rem;
+}
+
+.fanuc-lead {
+  max-width: 74ch;
+}
+
+.fanuc-media-grid,
+.fanuc-design-grid,
+.fanuc-sim-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.fanuc-media-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fanuc-media-card,
+.fanuc-card {
+  background: #fff;
+  border: 1px solid var(--fanuc-line);
+  border-radius: 0.75rem;
+}
+
+.fanuc-media-card {
+  overflow: hidden;
+}
+
+.fanuc-media-grid img {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #fff;
+}
+
+.fanuc-media-grid .fanuc-workshop {
+  object-fit: cover;
+  object-position: center 57%;
+}
+
+.fanuc-sim-grid {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.fanuc-sim-grid video {
+  aspect-ratio: 108 / 67;
+  background: #111321;
+}
+
+.fanuc-sim-grid video:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--fanuc-yellow);
+}
+
+.fanuc-design-grid {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+
+.fanuc-card {
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+
+.fanuc-card > h3 {
+  margin-bottom: 0.8rem;
+}
+
+.fanuc-criteria {
+  margin: 1rem 0 0;
+}
+
+.fanuc-criteria div {
+  border-top: 1px solid var(--fanuc-line);
+  padding-block: 0.75rem;
+}
+
+.fanuc-criteria div:last-child {
+  padding-bottom: 0;
+}
+
+.fanuc-criteria dt {
+  font-weight: 700;
+}
+
+.fanuc-criteria dd {
+  margin: 0.2rem 0 0;
+  color: var(--fanuc-muted);
+}
+
+.fanuc-gripper {
+  border-top: 4px solid var(--fanuc-yellow);
+}
+
+.fanuc-equation {
+  margin: 1rem 0;
+  padding: 0.9rem 1rem;
+  background: #fff6cf;
+  border-radius: 0.35rem;
+}
+
+.fanuc-equation > strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.4;
+}
+
+.fanuc-drawing img {
+  margin-top: 1rem;
+  border: 1px solid var(--fanuc-line);
+  border-radius: 0.35rem;
+}
+
+.fanuc-drawing figcaption {
+  padding: 0.65rem 0 0;
+}
+
+.fanuc-drawing-link {
+  display: inline-block;
+  margin-top: 0.25rem;
+  color: var(--fanuc-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.fanuc-sequence {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fanuc-sequence li {
+  padding: 0.55rem 0.3rem;
+  border: 1px solid var(--fanuc-line);
+  border-radius: 0.35rem;
+  background: #fff;
+  font-size: clamp(0.8rem, 1.3vw, 0.98rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.fanuc-sequence span {
+  display: block;
+  color: var(--fanuc-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+}
+
+.fanuc-validation {
+  margin-top: 1.25rem;
+}
+
+.fanuc-validation ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--fanuc-muted);
+}
+
+.fanuc-validation li + li {
+  margin-top: 0.4rem;
+}
+
+.fanuc-resources {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--fanuc-line);
+}
+
+.fanuc-resources h2 {
+  margin-bottom: 0.35rem;
+}
+
+@media (max-width: 800px) {
+  .fanuc-hero,
+  .fanuc-design-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fanuc-hero-image {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 580px) {
+  .homepage .fanuc-main {
+    padding-inline: 16px;
+  }
+
+  .fanuc-metrics div {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+  }
+
+  .fanuc-sim-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fanuc-media-grid img {
+    aspect-ratio: 1;
+  }
+}
