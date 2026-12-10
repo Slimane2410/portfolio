@@ -1,19 +1,11 @@
-.projects-grid .turtlebot-project-card {
-  order: 0;
-  height: auto;
-}
-
 .turtlebot-project-card .project-img-container {
   position: relative;
-  height: auto;
-  flex: none;
-  aspect-ratio: 16 / 9;
   background: #10191f;
 }
 
 .turtlebot-project-card .project-img-container img {
   display: block;
-  object-position: center 62%;
+  object-fit: contain;
 }
 
 .turtlebot-project-card .turtlebot-status {

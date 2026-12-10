@@ -1,8 +1,3 @@
-.projects-grid .g1-project-card {
-  order: 0;
-  height: auto;
-}
-
 .g1-project-card .g1-card-media,
 .g1-featured-card .g1-card-media {
   position: relative;
