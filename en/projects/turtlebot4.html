@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ongoing PLAN robotics project on indoor mapping, localization and autonomous navigation with a TurtleBot 4 Lite and ROS 2 Jazzy.">
+  <meta name="theme-color" content="#111827">
+  <title>TurtleBot 4 Lite · Autonomous Navigation | Slimane Aouanouk</title>
+  <link rel="alternate" hreflang="en" href="../../en/projects/turtlebot4.html">
+  <link rel="alternate" hreflang="fr" href="../../fr/projects/turtlebot4.html">
+  <link rel="alternate" hreflang="x-default" href="../../en/projects/turtlebot4.html">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=11">
+  <link rel="stylesheet" href="../../assets/css/turtlebot4.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/icons/favicon-16x16.png">
+  <link rel="icon" href="../../assets/icons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../assets/icons/site.webmanifest">
+  <script defer src="../../assets/js/analytics-consent.js?v=2"></script>
+</head>
+<body class="homepage turtlebot-page" data-language-from-url>
+  <div class="app-layout">
+<aside class="sidebar" data-mobile-menu-collapsed>
+      <div class="profile-section">
+        <a href="../index.html" style="text-decoration: none; color: inherit;">
+          <span class="logo-text">SA.</span>
+        </a>
+        <span class="role-text">Graduate Engineering Student<br>Arts et Métiers</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="../index.html" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="../projects.html" class="nav-item active" aria-current="location"><i class="fas fa-code-branch"></i> Projects</a>
+        <a href="../resume.html" class="nav-item"><i class="fas fa-file-alt"></i> Resume</a>
+        <a href="../academics.html" class="nav-item"><i class="fas fa-graduation-cap"></i> Academics</a>
+        <a href="../experience.html" class="nav-item"><i class="fas fa-briefcase"></i> Experience</a>
+        <a href="../beyond.html" class="nav-item"><i class="fas fa-compass"></i> Beyond Engineering</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 10px;">
+          <a href="https://www.linkedin.com/in/slimane-aouanouk-b69b58320/" target="_blank" rel="noopener noreferrer" aria-label="Visit my LinkedIn profile" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a href="mailto:aouanoukslim@gmail.com" aria-label="Email Slimane Aouanouk" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+        <p style="opacity: 0.5; font-size: 0.75rem; margin: 0;">© 2025 Slimane AOUANOUK</p>
+      </div>
+    </aside>
+    <main class="main-content turtlebot-main">
+      <a class="turtlebot-back" href="../projects.html"><span aria-hidden="true">←</span> All projects</a>
+
+      <header class="turtlebot-hero">
+        <div class="turtlebot-copy">
+          <span class="turtlebot-status">In progress</span>
+          <p class="turtlebot-context">PLAN project · SAR master’s</p>
+          <h1>TurtleBot 4 Lite</h1>
+          <p class="turtlebot-intro">Build a map of an indoor space, then enable the TurtleBot to localize itself and reach a selected destination while accounting for obstacles.</p>
+          <a class="turtlebot-jump" href="#pipeline">Explore the pipeline <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <figure class="turtlebot-visual" data-turtlebot-preview>
+          <div class="turtlebot-stage">
+            <img src="../../assets/images/projects/turtlebot4/navigation.webp" width="1280" height="1000" alt="3D illustration of the TurtleBot 4 Lite and its route around an obstacle on a fictional map." fetchpriority="high">
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <figcaption class="turtlebot-caption">
+            <span data-static-caption>Illustration · Fictional map</span>
+            <span data-interactive-caption hidden>Interactive illustration · Fictional map</span>
+            <button type="button" class="turtlebot-play" data-run-route data-replay-label="Replay route" hidden>
+              <span aria-hidden="true">↗</span> <span data-run-label>Run route</span>
+            </button>
+          </figcaption>
+          <p class="turtlebot-scene-status" role="status" data-route-status
+             data-loading="Loading the illustration…" data-scanning="LiDAR sweep of the illustrative map." data-driving="The robot is moving around the obstacle."
+             data-arrived="Goal reached in the illustration." data-fallback="The image shows the route around the obstacle."></p>
+        </figure>
+      </header>
+
+      <section id="pipeline" class="turtlebot-section" aria-labelledby="turtlebot-pipeline-title">
+        <h2 id="turtlebot-pipeline-title">From mapping to autonomous navigation</h2>
+        <p>I’m responsible for the full integration, from mapping through navigation trials on the physical robot. I’m preparing the stack with ROS 2 Jazzy.</p>
+        <div class="turtlebot-pipeline">
+          <section aria-labelledby="turtlebot-mapping-title">
+            <h3 id="turtlebot-mapping-title">Mapping</h3>
+            <ol>
+                <li><strong>Teleoperate the robot</strong><span>Drive through the space and record LiDAR scans and odometry.</span></li>
+                <li><strong>Build and save the map</strong><span>SLAM Toolbox combines sensor observations and motion to build a reusable 2D map.</span></li>
+            </ol>
+          </section>
+          <span class="turtlebot-pipeline-arrow" aria-hidden="true"></span>
+          <section aria-labelledby="turtlebot-navigation-title">
+            <h3 id="turtlebot-navigation-title">Navigation</h3>
+            <ol>
+                <li><strong>Reload the map and localize</strong><span>AMCL compares LiDAR scans against the map to estimate the robot’s pose.</span></li>
+                <li><strong>Select a goal in RViz</strong><span>Nav2 plans and follows a path while accounting for detected obstacles.</span></li>
+            </ol>
+          </section>
+        </div>
+        <p class="turtlebot-extension"><strong>Potential extension.</strong> A web-based click-to-go interface for viewing the map and sending a goal from the browser.</p>
+      </section>
+
+      <section class="turtlebot-section" aria-labelledby="turtlebot-tests-title">
+        <h2 id="turtlebot-tests-title">Upcoming trials on the physical robot</h2>
+        <ul class="turtlebot-checks">
+          <li>Reload the 2D map.</li>
+          <li>Check that the robot localizes itself on the map.</li>
+          <li>Reach a goal selected in RViz.</li>
+          <li>Observe how the robot responds to an obstacle.</li>
+        </ul>
+        <div class="turtlebot-update">
+          <p><strong>An update is planned by <time datetime="2026-12-15">December 15, 2026</time>, after the trials.</strong></p>
+          <p>This page will show the observed results and any available captures.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../../assets/js/script.js?v=11"></script>
+  <script type="module" src="../../assets/js/turtlebot4.mjs"></script>
+</body>
+</html>
