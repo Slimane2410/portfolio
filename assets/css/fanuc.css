@@ -231,8 +231,16 @@
   margin-top: 1.25rem;
 }
 
-.fanuc-media-grid {
+.fanuc-media-grid,
+.fanuc-sim-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fanuc-media-card figcaption strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--fanuc-ink);
+  font-size: 1rem;
 }
 
 .fanuc-media-card,
@@ -257,14 +265,10 @@
   object-position: center 57%;
 }
 
-.fanuc-sim-grid {
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  align-items: start;
-}
-
-.fanuc-sim-grid video {
+.fanuc-sim-grid :is(img, video) {
   aspect-ratio: 108 / 67;
   background: #111321;
+  object-fit: cover;
 }
 
 .fanuc-sim-grid video:focus-visible {
@@ -273,7 +277,7 @@
 }
 
 .fanuc-design-grid {
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .fanuc-card {
@@ -285,16 +289,15 @@
 }
 
 .fanuc-criteria {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
   margin: 1rem 0 0;
 }
 
 .fanuc-criteria div {
   border-top: 1px solid var(--fanuc-line);
-  padding-block: 0.75rem;
-}
-
-.fanuc-criteria div:last-child {
-  padding-bottom: 0;
+  padding-top: 0.75rem;
 }
 
 .fanuc-criteria dt {
@@ -304,10 +307,18 @@
 .fanuc-criteria dd {
   margin: 0.2rem 0 0;
   color: var(--fanuc-muted);
+  line-height: 1.55;
 }
 
 .fanuc-gripper {
   border-top: 4px solid var(--fanuc-yellow);
+}
+
+.fanuc-gripper-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
 }
 
 .fanuc-equation {
@@ -325,7 +336,6 @@
 }
 
 .fanuc-drawing img {
-  margin-top: 1rem;
   border: 1px solid var(--fanuc-line);
   border-radius: 0.35rem;
 }
@@ -399,7 +409,8 @@
 
 @media (max-width: 800px) {
   .fanuc-hero,
-  .fanuc-design-grid {
+  .fanuc-criteria,
+  .fanuc-gripper-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -419,11 +430,12 @@
     flex-direction: column-reverse;
   }
 
-  .fanuc-sim-grid {
+  .fanuc-sim-grid,
+  .fanuc-media-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .fanuc-media-grid img {
+  .fanuc-media-grid .fanuc-workshop {
     aspect-ratio: 1;
   }
 }

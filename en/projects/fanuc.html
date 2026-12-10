@@ -97,7 +97,7 @@
             <div class="fanuc-hero-copy">
               <p class="fanuc-status">Design and simulation study</p>
               <h1 id="fanuc-title">FANUC robotic casting cell</h1>
-              <p class="fanuc-intro">How could a robot grip a hot crucible, carry it, and pour molten aluminum into a mold?</p>
+              <p class="fanuc-intro">In the foundry workshop, I spotted a step that could be improved and proposed using a robot to carry the hot crucible and pour the aluminum.</p>
               <a class="fanuc-button" href="#simulation">
                 <i class="fas fa-play" aria-hidden="true"></i> Watch the simulation
               </a>
@@ -122,24 +122,30 @@
 
         <section class="fanuc-section" aria-labelledby="workshop-title">
           <h2 id="workshop-title">From the foundry workshop to the robot cell</h2>
-          <p class="fanuc-lead">In a foundry lab at Arts et Métiers, I worked on casting, machining, and inspecting a part. Handling the hot crucible and pouring by hand made me want to explore whether these steps could be automated. I modeled the mold in Fusion&nbsp;360 and integrated it into the simulated cell.</p>
+          <p class="fanuc-lead">Casting, machining, and inspecting a part at Arts et Métiers gave me a close look at the foundry process.</p>
           <div class="fanuc-media-grid">
             <figure class="fanuc-media-card">
               <img class="fanuc-workshop" src="../../assets/images/projects/fanuc/sand-mold.webp" width="779" height="1040" loading="lazy"
                    alt="Circular cavity in the sand mold used in the workshop">
-              <figcaption>The sand mold used in the workshop</figcaption>
+              <figcaption>
+                <strong>What I saw in the workshop</strong>
+                The hot crucible had to be carried to the mold by hand, then tilted to pour the metal. I proposed giving those steps to a robot to reduce manual handling of molten metal and make pouring more repeatable.
+              </figcaption>
             </figure>
             <figure class="fanuc-media-card">
               <img src="../../assets/images/projects/fanuc/mold-cad.webp" width="1070" height="641" loading="lazy"
                    alt="3D model of the assembled mold showing the pouring opening">
-              <figcaption>The mold modeled in Fusion&nbsp;360</figcaption>
+              <figcaption>
+                <strong>How I modeled the pouring station</strong>
+                I modeled the mold in Fusion&nbsp;360 and imported it into ROBOGUIDE. The pouring opening gave me a target for positioning the tool and programming its approach in the cell.
+              </figcaption>
             </figure>
           </div>
         </section>
 
         <section class="fanuc-section" aria-labelledby="design-title">
           <h2 id="design-title">Selecting the robot and sizing the gripper</h2>
-          <p class="fanuc-lead">I started with the task requirements. The robot had to reach the pickup and pouring positions with the full wrist load. The gripper had to fit the crucible, hold its weight, and account for heat exposure.</p>
+          <p class="fanuc-lead">I turned my proposal into a set of requirements. The robot had to reach the pickup and pouring positions with the full wrist load. The gripper had to fit the crucible, hold its weight, and account for heat exposure.</p>
           <div class="fanuc-design-grid">
             <section class="fanuc-card" aria-labelledby="robot-title">
               <h3 id="robot-title">FANUC M‑20iD/25</h3>
@@ -161,20 +167,24 @@
 
             <section class="fanuc-card fanuc-gripper" aria-labelledby="gripper-title">
               <h3 id="gripper-title">Gripping a filled crucible</h3>
-              <p>I looked at a jaw opening greater than 120&nbsp;mm, the jaw geometry, and a pneumatic design with thermal protection.</p>
-              <div class="fanuc-equation">
-                <strong>2&nbsp;μ&nbsp;F<sub>n</sub> ≥ mg</strong>
-                <p>With a 9.34&nbsp;kg filled crucible, two symmetric contacts, and a friction coefficient μ of 0.1, the static model gives a minimum normal force of about <strong>458&nbsp;N per contact</strong>.</p>
+              <div class="fanuc-gripper-layout">
+                <div class="fanuc-gripper-copy">
+                  <p>I looked at a jaw opening greater than 120&nbsp;mm, the jaw geometry, and a pneumatic design with thermal protection.</p>
+                  <div class="fanuc-equation">
+                    <strong>2&nbsp;μ&nbsp;F<sub>n</sub> ≥ mg</strong>
+                    <p>With a 9.34&nbsp;kg filled crucible, two symmetric contacts, and a friction coefficient μ of 0.1, the static model gives a minimum normal force of about <strong>458&nbsp;N per contact</strong>.</p>
+                  </div>
+                  <p>The final gripper choice still depends on robot acceleration, heat exposure, and the force available at the jaws.</p>
+                </div>
+                <figure class="fanuc-drawing">
+                  <img src="../../assets/images/projects/fanuc/gripper-drawing.webp" width="1383" height="729" loading="lazy"
+                       alt="Dimensioned drawing of the Robotiq 2-Finger 200 showing encompassing and parallel grip modes">
+                  <figcaption>
+                    Robotiq 2-Finger 200 drawing included in the project report.
+                    <br><a class="fanuc-drawing-link" href="../../assets/images/projects/fanuc/gripper-drawing.webp">Open the full-size drawing</a>
+                  </figcaption>
+                </figure>
               </div>
-              <p>The final gripper choice still depends on robot acceleration, heat exposure, and the force available at the jaws.</p>
-              <figure class="fanuc-drawing">
-                <img src="../../assets/images/projects/fanuc/gripper-drawing.webp" width="1383" height="729" loading="lazy"
-                     alt="Dimensioned drawing of the Robotiq 2-Finger 200 showing encompassing and parallel grip modes">
-                <figcaption>
-                  Robotiq 2-Finger 200 drawing included in the project report.
-                  <br><a class="fanuc-drawing-link" href="../../assets/images/projects/fanuc/gripper-drawing.webp">Open the full-size drawing</a>
-                </figcaption>
-              </figure>
             </section>
           </div>
         </section>
@@ -190,17 +200,23 @@
           </ol>
           <div class="fanuc-sim-grid">
             <figure class="fanuc-media-card">
-              <video controls playsinline preload="none" width="1728" height="1072"
+              <video controls autoplay muted loop playsinline width="1728" height="1072"
                      poster="../../assets/images/projects/fanuc/simulation-poster.webp" aria-label="ROBOGUIDE simulation excerpt, 10 seconds">
                 <source src="../../assets/videos/projects/fanuc/simulation-excerpt.mp4" type="video/mp4">
                 <a href="../../assets/videos/projects/fanuc/simulation-excerpt.mp4">Open the simulation video</a>
               </video>
-              <figcaption>ROBOGUIDE excerpt · 10&nbsp;s</figcaption>
+              <figcaption>
+                <strong>ROBOGUIDE excerpt · 10&nbsp;s</strong>
+                The wide view shows the arm moving between stations and tilting into the pouring position above the mold.
+              </figcaption>
             </figure>
             <figure class="fanuc-media-card">
               <img src="../../assets/images/projects/fanuc/robot-trajectory.webp" width="1119" height="749" loading="lazy"
                    alt="Light blue robot path between the pickup stations and the mold in ROBOGUIDE">
-              <figcaption>Robot path and waypoints in the modeled cell</figcaption>
+              <figcaption>
+                <strong>Programmed robot path</strong>
+                The blue line connects the robot’s waypoints between the pickup stations and the mold. It shows the approach and the clearances in the modeled cell.
+              </figcaption>
             </figure>
           </div>
           <div class="fanuc-card fanuc-validation">

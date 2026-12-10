@@ -80,7 +80,7 @@
             <div class="fanuc-hero-copy">
               <p class="fanuc-status">Étude de conception et de simulation</p>
               <h1 id="fanuc-title">Cellule robotisée de coulée FANUC</h1>
-              <p class="fanuc-intro">Comment automatiser la prise d’un creuset, son transport et la coulée de l’aluminium dans un moule&nbsp;?</p>
+              <p class="fanuc-intro">En atelier de fonderie, j’ai repéré une opération à améliorer et proposé de robotiser le transport du creuset chaud et la coulée de l’aluminium.</p>
               <a class="fanuc-button" href="#simulation">
                 <i class="fas fa-play" aria-hidden="true"></i> Voir la simulation
               </a>
@@ -105,24 +105,30 @@
 
         <section class="fanuc-section" aria-labelledby="workshop-title">
           <h2 id="workshop-title">De l’atelier de fonderie à la cellule</h2>
-          <p class="fanuc-lead">Lors d’un TP de fonderie aux Arts et Métiers, j’ai travaillé sur le moulage, l’usinage et le contrôle d’une pièce. Le transport manuel du creuset chaud et le geste de coulée m’ont donné l’idée d’étudier leur automatisation. J’ai modélisé le moule dans Fusion&nbsp;360 pour l’intégrer à la cellule simulée.</p>
+          <p class="fanuc-lead">Aux Arts et Métiers, le travail de moulage, d’usinage et de contrôle d’une pièce m’a permis d’observer le procédé de près.</p>
           <div class="fanuc-media-grid">
             <figure class="fanuc-media-card">
               <img class="fanuc-workshop" src="../../assets/images/projects/fanuc/sand-mold.webp" width="779" height="1040" loading="lazy"
                    alt="Empreinte circulaire dans le moule en sable de l’atelier">
-              <figcaption>Le moule en sable utilisé en atelier</figcaption>
+              <figcaption>
+                <strong>Ce que j’ai observé en atelier</strong>
+                Le creuset chaud devait être transporté à la main jusqu’au moule, puis incliné pour verser le métal. J’ai proposé de confier ces gestes à un robot pour limiter la manipulation du métal chaud et rendre la coulée plus répétable.
+              </figcaption>
             </figure>
             <figure class="fanuc-media-card">
               <img src="../../assets/images/projects/fanuc/mold-cad.webp" width="1070" height="641" loading="lazy"
                    alt="Modèle 3D du moule assemblé avec son orifice de coulée">
-              <figcaption>Le moule modélisé dans Fusion&nbsp;360</figcaption>
+              <figcaption>
+                <strong>Comment j’ai représenté le poste de coulée</strong>
+                J’ai modélisé le moule dans Fusion&nbsp;360 et l’ai intégré à ROBOGUIDE. L’orifice de coulée m’a servi de cible pour placer l’outil et programmer son approche dans la cellule.
+              </figcaption>
             </figure>
           </div>
         </section>
 
         <section class="fanuc-section" aria-labelledby="design-title">
           <h2 id="design-title">Choisir le robot et dimensionner la pince</h2>
-          <p class="fanuc-lead">J’ai commencé par le cahier des charges. Le robot devait atteindre les postes de prise et de coulée avec l’ensemble de la charge au poignet. La pince devait épouser le creuset, supporter son poids et tenir compte de la chaleur.</p>
+          <p class="fanuc-lead">J’ai traduit ma proposition en cahier des charges. Le robot devait atteindre les postes de prise et de coulée avec l’ensemble de la charge au poignet. La pince devait épouser le creuset, supporter son poids et tenir compte de la chaleur.</p>
           <div class="fanuc-design-grid">
             <section class="fanuc-card" aria-labelledby="robot-title">
               <h3 id="robot-title">FANUC M‑20iD/25</h3>
@@ -144,20 +150,24 @@
 
             <section class="fanuc-card fanuc-gripper" aria-labelledby="gripper-title">
               <h3 id="gripper-title">Une pince qui tient le creuset</h3>
-              <p>J’ai étudié une ouverture supérieure à 120&nbsp;mm, la géométrie des mors et une solution pneumatique avec protection thermique.</p>
-              <div class="fanuc-equation">
-                <strong>2&nbsp;μ&nbsp;F<sub>n</sub> ≥ mg</strong>
-                <p>Avec un creuset plein de 9,34&nbsp;kg, deux contacts symétriques et un coefficient de frottement μ de 0,1, la force normale minimale est d’environ <strong>458&nbsp;N par contact</strong> dans ce modèle statique.</p>
+              <div class="fanuc-gripper-layout">
+                <div class="fanuc-gripper-copy">
+                  <p>J’ai étudié une ouverture supérieure à 120&nbsp;mm, la géométrie des mors et une solution pneumatique avec protection thermique.</p>
+                  <div class="fanuc-equation">
+                    <strong>2&nbsp;μ&nbsp;F<sub>n</sub> ≥ mg</strong>
+                    <p>Avec un creuset plein de 9,34&nbsp;kg, deux contacts symétriques et un coefficient de frottement μ de 0,1, la force normale minimale est d’environ <strong>458&nbsp;N par contact</strong> dans ce modèle statique.</p>
+                  </div>
+                  <p>Le choix final de la pince reste à confirmer en tenant compte des accélérations du robot, de la tenue à chaud et de la force disponible aux mors.</p>
+                </div>
+                <figure class="fanuc-drawing">
+                  <img src="../../assets/images/projects/fanuc/gripper-drawing.webp" width="1383" height="729" loading="lazy"
+                       alt="Dessin coté de la pince Robotiq 2-Finger 200 montrant la prise enveloppante et la prise parallèle">
+                  <figcaption>
+                    Pince Robotiq 2-Finger 200 illustrée dans le rapport d’étude.
+                    <br><a class="fanuc-drawing-link" href="../../assets/images/projects/fanuc/gripper-drawing.webp">Ouvrir le dessin en grand</a>
+                  </figcaption>
+                </figure>
               </div>
-              <p>Le choix final de la pince reste à confirmer en tenant compte des accélérations du robot, de la tenue à chaud et de la force disponible aux mors.</p>
-              <figure class="fanuc-drawing">
-                <img src="../../assets/images/projects/fanuc/gripper-drawing.webp" width="1383" height="729" loading="lazy"
-                     alt="Dessin coté de la pince Robotiq 2-Finger 200 montrant la prise enveloppante et la prise parallèle">
-                <figcaption>
-                  Pince Robotiq 2-Finger 200 illustrée dans le rapport d’étude.
-                  <br><a class="fanuc-drawing-link" href="../../assets/images/projects/fanuc/gripper-drawing.webp">Ouvrir le dessin en grand</a>
-                </figcaption>
-              </figure>
             </section>
           </div>
         </section>
@@ -173,17 +183,23 @@
           </ol>
           <div class="fanuc-sim-grid">
             <figure class="fanuc-media-card">
-              <video controls playsinline preload="none" width="1728" height="1072"
+              <video controls autoplay muted loop playsinline width="1728" height="1072"
                      poster="../../assets/images/projects/fanuc/simulation-poster.webp" aria-label="Extrait de la simulation ROBOGUIDE, 10 secondes">
                 <source src="../../assets/videos/projects/fanuc/simulation-excerpt.mp4" type="video/mp4">
                 <a href="../../assets/videos/projects/fanuc/simulation-excerpt.mp4">Ouvrir la vidéo de simulation</a>
               </video>
-              <figcaption>Extrait ROBOGUIDE · 10&nbsp;s</figcaption>
+              <figcaption>
+                <strong>Extrait ROBOGUIDE · 10&nbsp;s</strong>
+                La vue d’ensemble montre le déplacement du bras entre les postes, jusqu’au mouvement de coulée au-dessus du moule.
+              </figcaption>
             </figure>
             <figure class="fanuc-media-card">
               <img src="../../assets/images/projects/fanuc/robot-trajectory.webp" width="1119" height="749" loading="lazy"
                    alt="Trajectoire en bleu clair entre les postes de prise et le moule dans ROBOGUIDE">
-              <figcaption>Trajectoire et positions de passage dans la cellule</figcaption>
+              <figcaption>
+                <strong>Trajectoire programmée</strong>
+                Le tracé bleu relie les points de passage du robot entre les postes de prise et le moule. Il permet de visualiser l’approche et les dégagements dans la cellule.
+              </figcaption>
             </figure>
           </div>
           <div class="fanuc-card fanuc-validation">
