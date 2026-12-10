@@ -39,8 +39,11 @@ function getLanguageCounterpart(language) {
 
 const storedPortfolioLanguage = getStoredPortfolioLanguage();
 const currentPortfolioLanguage = isFrenchPortfolioPage() ? "fr" : "en";
+const useLanguageFromURL = document.body?.hasAttribute("data-language-from-url");
 
-if (storedPortfolioLanguage && storedPortfolioLanguage !== currentPortfolioLanguage) {
+if (useLanguageFromURL) {
+  storePortfolioLanguage(currentPortfolioLanguage);
+} else if (storedPortfolioLanguage && storedPortfolioLanguage !== currentPortfolioLanguage) {
   window.location.replace(getLanguageCounterpart(storedPortfolioLanguage));
 }
 
@@ -69,9 +72,11 @@ document.addEventListener("DOMContentLoaded", function() {
   const navContainer = document.querySelector('.nav-links');
   if (sidebar && navContainer && !sidebar.querySelector('.mobile-menu-toggle')) {
     const menuButton = document.createElement('button');
+    const startCollapsed = sidebar.hasAttribute('data-mobile-menu-collapsed') && window.innerWidth <= 1024;
+    if (startCollapsed) sidebar.classList.add('mobile-collapsed');
     menuButton.type = 'button';
     menuButton.className = 'mobile-menu-toggle';
-    menuButton.setAttribute('aria-expanded', 'true');
+    menuButton.setAttribute('aria-expanded', String(!startCollapsed));
     menuButton.innerHTML = '<i class="fas fa-bars"></i> Menu';
     menuButton.setAttribute('aria-label', language === 'fr' ? 'Afficher ou masquer la navigation' : 'Show or hide navigation');
 
@@ -333,7 +338,7 @@ function initLanguageControls(language) {
 
   sidebar.appendChild(switcher);
 
-  if (!storedPortfolioLanguage) {
+  if (!storedPortfolioLanguage && !useLanguageFromURL) {
     showLanguageDialog(labels);
   }
 }

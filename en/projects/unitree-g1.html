@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An ongoing robotics project on language-guided towel folding with the Unitree G1, from MuJoCo simulation to learning from demonstrations.">
+  <meta name="theme-color" content="#111827">
+  <title>Unitree G1 · Cloth Manipulation | Slimane Aouanouk</title>
+  <link rel="alternate" hreflang="en" href="../../en/projects/unitree-g1.html">
+  <link rel="alternate" hreflang="fr" href="../../fr/projects/unitree-g1.html">
+  <link rel="alternate" hreflang="x-default" href="../../en/projects/unitree-g1.html">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=11">
+  <link rel="stylesheet" href="../../assets/css/unitree-g1.css?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/icons/favicon-16x16.png">
+  <link rel="icon" href="../../assets/icons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../assets/icons/site.webmanifest">
+  <script defer src="../../assets/js/analytics-consent.js?v=2"></script>
+</head>
+<body class="homepage g1-page" data-language-from-url>
+  <div class="app-layout">
+<aside class="sidebar" data-mobile-menu-collapsed>
+      <div class="profile-section">
+        <a href="../index.html" style="text-decoration: none; color: inherit;">
+          <span class="logo-text">SA.</span>
+        </a>
+        <span class="role-text">Graduate Engineering Student<br>Arts et Métiers</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="../index.html" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="../projects.html" class="nav-item active" aria-current="location"><i class="fas fa-code-branch"></i> Projects</a>
+        <a href="../resume.html" class="nav-item"><i class="fas fa-file-alt"></i> Resume</a>
+        <a href="../academics.html" class="nav-item"><i class="fas fa-graduation-cap"></i> Academics</a>
+        <a href="../experience.html" class="nav-item"><i class="fas fa-briefcase"></i> Experience</a>
+        <a href="../beyond.html" class="nav-item"><i class="fas fa-compass"></i> Beyond Engineering</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 10px;">
+          <a href="https://www.linkedin.com/in/slimane-aouanouk-b69b58320/" target="_blank" rel="noopener noreferrer" aria-label="Visit my LinkedIn profile" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a href="mailto:aouanoukslim@gmail.com" aria-label="Email Slimane Aouanouk" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+        <p style="opacity: 0.5; font-size: 0.75rem; margin: 0;">© 2025 Slimane AOUANOUK</p>
+      </div>
+    </aside>
+    <main class="main-content g1-main">
+      <a class="g1-back" href="../projects.html"><span aria-hidden="true">←</span> All projects</a>
+
+      <header class="g1-hero" data-g1-hero>
+        <div class="g1-hero-copy">
+          <span class="g1-status"><span aria-hidden="true"></span>In progress</span>
+          <p class="g1-context">Master’s project · Sorbonne University · 2026–2027</p>
+          <h1>Unitree G1</h1>
+          <p class="g1-intro">Teaching a humanoid robot to fold a towel from a natural-language instruction.</p>
+          <a class="g1-primary-link" href="#pipeline">Explore the pipeline <span aria-hidden="true">↓</span></a>
+          <div class="g1-supervision">
+            <p>Supervised by Prof. <strong>Olivier Bruneau</strong></p>
+            <div class="g1-supervision-logos">
+              <img src="../../assets/images/projects/unitree-g1/ens-paris-saclay.webp" alt="ENS Paris-Saclay" width="345" height="217">
+              <img src="../../assets/images/projects/unitree-g1/lurpa.png" alt="LURPA" width="162" height="77">
+            </div>
+          </div>
+        </div>
+
+        <figure class="g1-visual">
+          <div class="g1-stage" data-g1-stage>
+            <img class="g1-poster" src="../../assets/images/projects/unitree-g1/studio.webp" width="1280" height="1120" alt="3D rendering of the Unitree G1 behind a table with its hands above a blue towel" fetchpriority="high">
+            <canvas class="g1-canvas" aria-hidden="true"></canvas>
+          </div>
+          <figcaption class="g1-visual-caption">
+            <span data-g1-static-label>3D rendering</span>
+            <span data-g1-live-label hidden>Interactive 3D visualization</span>
+            <span class="g1-look-hint" data-g1-hint hidden>Move your cursor to guide the G1’s gaze.</span>
+            <button type="button" class="g1-animate" data-g1-animate hidden><i class="fa-solid fa-play" aria-hidden="true"></i> Animate the G1</button>
+          </figcaption>
+        </figure>
+      </header>
+
+      <section class="g1-section g1-concept" aria-labelledby="g1-concept-title">
+        <h2 id="g1-concept-title">From language to motion</h2>
+        <p>A Vision–Language–Action (VLA) policy turns what the robot sees and the instruction it receives into commands for its movements.</p>
+        <ol class="g1-flow g1-concept-flow">
+                <li><strong>Images + instruction</strong><span>“Fold the towel.”</span></li>
+                <li><strong>VLA model</strong><span>Control policy</span></li>
+                <li><strong>G1 movements</strong><span>Robot commands</span></li>
+        </ol>
+      </section>
+
+      <section class="g1-section g1-pipeline" id="pipeline" aria-labelledby="g1-pipeline-title">
+        <h2 id="g1-pipeline-title">From demonstrations to robot trials</h2>
+        <p>I’m working on the MuJoCo scene and the G1’s first manipulation motions. The simulation makes it possible to observe contact and prepare for demonstration collection.</p>
+
+        <div class="g1-current">
+          <strong><span aria-hidden="true"></span>In progress · MuJoCo simulation</strong>
+          <span>Table, deformable towel, cameras, and early two-handed manipulation.</span>
+        </div>
+
+        <div class="g1-routes">
+          <section class="g1-route g1-teleop">
+            <header><h3>Teleoperation</h3><span>Planned</span></header>
+            <ol class="g1-flow g1-route-flow">
+                <li><strong>G1 demonstrations</strong><span>An operator guides the robot through the task.</span></li>
+                <li><strong>Dataset</strong><span>Time-aligned images, robot state, instructions, and actions.</span></li>
+            </ol>
+          </section>
+          <section class="g1-route g1-motion-capture">
+            <header><h3>Motion capture</h3><span>Exploratory</span></header>
+            <ol class="g1-flow g1-route-flow">
+                <li><strong>Human demonstrations</strong><span>Record human manipulation movements.</span></li>
+                <li><strong>Retargeting to the G1</strong><span>Adapt the movements to the robot’s morphology.</span></li>
+                <li><strong>Simulation</strong><span>Replay the adapted movements.</span></li>
+            </ol>
+          </section>
+        </div>
+
+        <div class="g1-merge" aria-hidden="true"><span>↓</span></div>
+
+        <section class="g1-shared">
+          <h3>Planned shared steps</h3>
+          <ol class="g1-flow g1-shared-flow">
+                <li><strong>Policy learning</strong><span>Adapt a policy from demonstrations. OpenPI / the π₀ family is a candidate.</span></li>
+                <li><strong>Deployment</strong><span>Run trials on the G1 at HandiLab.</span></li>
+                <li><strong>Evaluation</strong><span>Measure folding success, safety, and robustness.</span></li>
+          </ol>
+        </section>
+      </section>
+
+      <section class="g1-section g1-evidence" aria-labelledby="g1-evidence-title">
+        <h2 id="g1-evidence-title">First manipulation trials in MuJoCo</h2>
+        <p class="g1-measurement"><strong>≈ 10.6 cm</strong> of lift at the left corner, held for 2 s in a simulated two-handed trial.</p>
+        <div class="g1-evidence-grid">
+            <figure class="g1-evidence-figure">
+              <button type="button" class="g1-evidence-button" aria-label="Enlarge the corner lift" onclick="openLightbox(this.querySelector('img'))">
+                <img src="../../assets/images/projects/unitree-g1/simulation-corner-lift.webp" alt="The simulated G1 lifts the left corner of the blue towel above the table" width="640" height="480" loading="lazy" decoding="async">
+                <span class="g1-enlarge" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+              </button>
+              <figcaption><strong>Lifting the left corner</strong><span>Two-handed sequence with hand–cloth contact.</span></figcaption>
+            </figure>
+            <figure class="g1-evidence-figure">
+              <button type="button" class="g1-evidence-button" aria-label="Enlarge the onboard view" onclick="openLightbox(this.querySelector('img'))">
+                <img src="../../assets/images/projects/unitree-g1/simulation-egocentric.webp" alt="The G1’s onboard camera shows the deformable towel lying flat on the table" width="640" height="480" loading="lazy" decoding="async">
+                <span class="g1-enlarge" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+              </button>
+              <figcaption><strong>Onboard G1 view</strong><span>The camera observes the towel and the work area.</span></figcaption>
+            </figure>
+        </div>
+      </section>
+
+      <footer class="g1-credits">
+        Unitree G1 3D model from MuJoCo Menagerie · <a href="../../assets/models/projects/unitree-g1/LICENSE.txt">BSD 3-Clause License</a>
+      </footer>
+    </main>
+  </div>
+  <script src="../../assets/js/script.js?v=11"></script>
+  <script type="module" src="../../assets/js/unitree-g1.mjs?v=1"></script>
+</body>
+</html>

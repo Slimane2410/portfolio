@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projet de robotique en cours sur le pliage de serviette avec le Unitree G1, de la simulation MuJoCo à l’apprentissage par démonstration.">
+  <meta name="theme-color" content="#111827">
+  <title>Unitree G1 · Manipulation de textiles | Slimane Aouanouk</title>
+  <link rel="alternate" hreflang="en" href="../../en/projects/unitree-g1.html">
+  <link rel="alternate" hreflang="fr" href="../../fr/projects/unitree-g1.html">
+  <link rel="alternate" hreflang="x-default" href="../../en/projects/unitree-g1.html">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=11">
+  <link rel="stylesheet" href="../../assets/css/unitree-g1.css?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/icons/favicon-16x16.png">
+  <link rel="icon" href="../../assets/icons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../../assets/icons/site.webmanifest">
+  <script defer src="../../assets/js/analytics-consent.js?v=2"></script>
+</head>
+<body class="homepage g1-page" data-language-from-url>
+  <div class="app-layout">
+<aside class="sidebar" data-mobile-menu-collapsed>
+<div class="profile-section">
+<a href="../index.html" style="text-decoration: none; color: inherit;">
+<span class="logo-text">SA.</span>
+</a>
+<span class="role-text">Élève ingénieur<br/>Arts et Métiers</span>
+</div>
+<nav class="nav-links">
+<a class="nav-item" href="../index.html"><i class="fas fa-home"></i> Accueil</a>
+<a class="nav-item active" aria-current="location" href="../projects.html"><i class="fas fa-code-branch"></i> Projets</a>
+<a class="nav-item" href="../resume.html"><i class="fas fa-file-alt"></i> CV</a>
+<a class="nav-item" href="../academics.html"><i class="fas fa-graduation-cap"></i> Formation</a>
+<a class="nav-item" href="../experience.html"><i class="fas fa-briefcase"></i> Expérience</a>
+<a class="nav-item" href="../beyond.html"><i class="fas fa-compass"></i> Au-delà de l’ingénierie</a>
+</nav>
+<div class="sidebar-footer">
+<div style="display: flex; gap: 20px; align-items: center; margin-bottom: 10px;">
+<a aria-label="Consulter mon profil LinkedIn" href="https://www.linkedin.com/in/slimane-aouanouk-b69b58320/" rel="noopener noreferrer" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;" target="_blank">
+<i class="fab fa-linkedin"></i>
+</a>
+<a aria-label="Envoyer un e-mail à Slimane Aouanouk" href="mailto:aouanoukslim@gmail.com" style="color: #7a8595; font-size: 1.3rem; transition: color 0.3s;">
+<i class="fas fa-envelope"></i>
+</a>
+</div>
+<p style="opacity: 0.5; font-size: 0.75rem; margin: 0;">© 2025 Slimane AOUANOUK</p>
+</div>
+</aside>
+    <main class="main-content g1-main">
+      <a class="g1-back" href="../projects.html"><span aria-hidden="true">←</span> Tous les projets</a>
+
+      <header class="g1-hero" data-g1-hero>
+        <div class="g1-hero-copy">
+          <span class="g1-status"><span aria-hidden="true"></span>En cours</span>
+          <p class="g1-context">Projet de master · Sorbonne Université · 2026–2027</p>
+          <h1>Unitree G1</h1>
+          <p class="g1-intro">Apprendre à un robot humanoïde à plier une serviette à partir d’une consigne.</p>
+          <a class="g1-primary-link" href="#pipeline">Voir le pipeline <span aria-hidden="true">↓</span></a>
+          <div class="g1-supervision">
+            <p>Encadré par le Pr <strong>Olivier Bruneau</strong></p>
+            <div class="g1-supervision-logos">
+              <img src="../../assets/images/projects/unitree-g1/ens-paris-saclay.webp" alt="ENS Paris-Saclay" width="345" height="217">
+              <img src="../../assets/images/projects/unitree-g1/lurpa.png" alt="LURPA" width="162" height="77">
+            </div>
+          </div>
+        </div>
+
+        <figure class="g1-visual">
+          <div class="g1-stage" data-g1-stage>
+            <img class="g1-poster" src="../../assets/images/projects/unitree-g1/studio.webp" width="1280" height="1120" alt="Rendu 3D du Unitree G1 derrière une table, les mains au-dessus d’une serviette bleue" fetchpriority="high">
+            <canvas class="g1-canvas" aria-hidden="true"></canvas>
+          </div>
+          <figcaption class="g1-visual-caption">
+            <span data-g1-static-label>Rendu 3D</span>
+            <span data-g1-live-label hidden>Visualisation 3D interactive</span>
+            <span class="g1-look-hint" data-g1-hint hidden>Déplacez le curseur pour orienter le G1.</span>
+            <button type="button" class="g1-animate" data-g1-animate hidden><i class="fa-solid fa-play" aria-hidden="true"></i> Animer le G1</button>
+          </figcaption>
+        </figure>
+      </header>
+
+      <section class="g1-section g1-concept" aria-labelledby="g1-concept-title">
+        <h2 id="g1-concept-title">Du langage au geste</h2>
+        <p>Une politique Vision–Language–Action (VLA) relie ce que le robot voit et la consigne qu’il reçoit aux gestes qu’il doit effectuer.</p>
+        <ol class="g1-flow g1-concept-flow">
+                <li><strong>Images + consigne</strong><span>« Plie la serviette. »</span></li>
+                <li><strong>Modèle VLA</strong><span>Politique de commande</span></li>
+                <li><strong>Gestes du G1</strong><span>Commandes du robot</span></li>
+        </ol>
+      </section>
+
+      <section class="g1-section g1-pipeline" id="pipeline" aria-labelledby="g1-pipeline-title">
+        <h2 id="g1-pipeline-title">Des démonstrations aux essais</h2>
+        <p>Je travaille sur la scène MuJoCo et les premiers gestes de manipulation avec le G1. La simulation sert à observer les contacts et à préparer la collecte de démonstrations.</p>
+
+        <div class="g1-current">
+          <strong><span aria-hidden="true"></span>En cours · Simulation MuJoCo</strong>
+          <span>Table, serviette déformable, caméras et premiers gestes à deux mains.</span>
+        </div>
+
+        <div class="g1-routes">
+          <section class="g1-route g1-teleop">
+            <header><h3>Téléopération</h3><span>Prévue</span></header>
+            <ol class="g1-flow g1-route-flow">
+                <li><strong>Démonstrations du G1</strong><span>Un opérateur guide le robot pendant la tâche.</span></li>
+                <li><strong>Jeu de données</strong><span>Images, état du robot, consignes et actions synchronisés.</span></li>
+            </ol>
+          </section>
+          <section class="g1-route g1-motion-capture">
+            <header><h3>Capture de mouvement</h3><span>Piste exploratoire</span></header>
+            <ol class="g1-flow g1-route-flow">
+                <li><strong>Démonstrations humaines</strong><span>Enregistrer les gestes de manipulation.</span></li>
+                <li><strong>Adaptation au G1</strong><span>Transposer les gestes à la morphologie du robot.</span></li>
+                <li><strong>Simulation</strong><span>Rejouer les mouvements adaptés.</span></li>
+            </ol>
+          </section>
+        </div>
+
+        <div class="g1-merge" aria-hidden="true"><span>↓</span></div>
+
+        <section class="g1-shared">
+          <h3>Étapes communes prévues</h3>
+          <ol class="g1-flow g1-shared-flow">
+                <li><strong>Apprentissage</strong><span>Adapter une politique à partir des démonstrations. OpenPI / famille π₀ est un candidat.</span></li>
+                <li><strong>Déploiement</strong><span>Passer aux essais sur le G1 de HandiLab.</span></li>
+                <li><strong>Évaluation</strong><span>Mesurer la réussite du pliage, la sécurité et la robustesse.</span></li>
+          </ol>
+        </section>
+      </section>
+
+      <section class="g1-section g1-evidence" aria-labelledby="g1-evidence-title">
+        <h2 id="g1-evidence-title">Premiers gestes dans MuJoCo</h2>
+        <p class="g1-measurement"><strong>≈ 10,6 cm</strong> de soulèvement du coin gauche, maintenu pendant 2 s lors d’un essai bimanuel en simulation.</p>
+        <div class="g1-evidence-grid">
+            <figure class="g1-evidence-figure">
+              <button type="button" class="g1-evidence-button" aria-label="Agrandir le soulèvement du coin" onclick="openLightbox(this.querySelector('img'))">
+                <img src="../../assets/images/projects/unitree-g1/simulation-corner-lift.webp" alt="Le G1 simulé soulève le coin gauche de la serviette bleue au-dessus de la table" width="640" height="480" loading="lazy" decoding="async">
+                <span class="g1-enlarge" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+              </button>
+              <figcaption><strong>Soulèvement du coin gauche</strong><span>Séquence bimanuale avec contact main–tissu.</span></figcaption>
+            </figure>
+            <figure class="g1-evidence-figure">
+              <button type="button" class="g1-evidence-button" aria-label="Agrandir la vue embarquée" onclick="openLightbox(this.querySelector('img'))">
+                <img src="../../assets/images/projects/unitree-g1/simulation-egocentric.webp" alt="La caméra du G1 montre la serviette déformable à plat sur la table" width="640" height="480" loading="lazy" decoding="async">
+                <span class="g1-enlarge" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+              </button>
+              <figcaption><strong>Vue embarquée du G1</strong><span>La caméra observe la serviette et la zone de travail.</span></figcaption>
+            </figure>
+        </div>
+      </section>
+
+      <footer class="g1-credits">
+        Modèle 3D Unitree G1 issu de MuJoCo Menagerie · <a href="../../assets/models/projects/unitree-g1/LICENSE.txt">Licence BSD à 3 clauses</a>
+      </footer>
+    </main>
+  </div>
+  <script src="../../assets/js/script.js?v=11"></script>
+  <script type="module" src="../../assets/js/unitree-g1.mjs?v=1"></script>
+</body>
+</html>
