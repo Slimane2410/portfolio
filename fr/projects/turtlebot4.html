@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="fr" href="../../fr/projects/turtlebot4.html">
   <link rel="alternate" hreflang="x-default" href="../../en/projects/turtlebot4.html">
   <link rel="stylesheet" href="../../assets/css/style.css?v=11">
-  <link rel="stylesheet" href="../../assets/css/turtlebot4.css?v=4">
+  <link rel="stylesheet" href="../../assets/css/turtlebot4.css?v=5">
   <link rel="preload" as="image" href="../../assets/images/projects/turtlebot4/patrol.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,7 +127,7 @@
           <div><dt>Distance à vol d’oiseau</dt><dd>2,67 m</dd></div>
           <div><dt>Temps jusqu’à l’arrivée</dt><dd>15,1 s</dd></div>
         </dl>
-        <p>Distance et durée proviennent d’un seul essai supervisé (S029), distinct de la vidéo. <a href="#results">Voir les résultats ↓</a></p>
+        <p>Distance et durée proviennent d’un seul essai supervisé (S029), distinct de la vidéo.</p>
       </div>
 
       <section class="tb-section" aria-labelledby="platform">
@@ -227,37 +227,6 @@
         </div>
       </div>
 
-      <details class="tb-diagnostic">
-        <summary>Pourquoi le robot restait-il immobile malgré le statut « prêt » ?</summary>
-        <p>Les journaux de DWB indiquaient <strong>419 trajectoires candidates rejetées</strong>. L’interface vérifie désormais le coût de la cellule sous le robot avant d’autoriser l’armement.</p>
-      </details>
-
-      <section class="tb-section" id="results" aria-labelledby="results-title">
-        <p class="tb-label"><span>04</span> Résultats et limites</p>
-        <h2 id="results-title">Ce que les essais ont montré</h2>
-        <dl class="tb-results">
-          <div>
-            <dt>Robot physique<small>ROS 2 Humble</small></dt>
-            <dd>Lors de l’essai S029, Nav2 a signalé l’arrivée en <strong>15,1 s</strong> pour une cible à <strong>2,67 m à vol d’oiseau</strong>. L’opérateur l’a confirmée. L’écart final estimé par AMCL était d’environ 0,22 m, pour une tolérance de 0,25 m. Aucune mesure indépendante de la pose n’était disponible.</dd>
-          </div>
-          <div>
-            <dt>Correction en ligne<small>Robot physique</small></dt>
-            <dd>Les journaux de S029 montrent plusieurs mises à jour du plan envoyées au contrôleur. Un autre essai (S031) a confirmé la prévisualisation, l’export PNG et l’arrivée après validation du départ.</dd>
-          </div>
-          <div>
-            <dt>Évitement d’obstacles<small>Simulation Humble</small></dt>
-            <dd>En simulation, le robot a atteint sa cible après un détour autour d’un obstacle virtuel. Sur le banc cinématique, il est passé à environ 4 cm d’un obstacle introduit en cours de trajet. Un obstacle apparu trop près a entraîné un contact simulé.</dd>
-          </div>
-          <div>
-            <dt>Simulation<small>ROS 2 Jazzy</small></dt>
-            <dd>Sur la configuration de référence, un scénario synthétique a permis de tester la chaîne SLAM, carte et AMCL. Nav2 a produit un plan de 38 poses. Gazebo Harmonic a également démarré sur cette configuration.</dd>
-          </div>
-          <div>
-            <dt>Relecture<small>rosbag2 · SQLite3</small></dt>
-            <dd>Le deuxième enregistrement de cartographie contient 1 948 scans en 253,5 s. La relecture hors ligne dans le navigateur a permis de visualiser quatre poses AMCL issues d’un enregistrement de localisation.</dd>
-          </div>
-        </dl>
-      </section>
       <a class="turtlebot-back" href="../projects.html">← Tous les projets</a>
     </main>
   </div>

@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="fr" href="../../fr/projects/turtlebot4.html">
   <link rel="alternate" hreflang="x-default" href="../../en/projects/turtlebot4.html">
   <link rel="stylesheet" href="../../assets/css/style.css?v=11">
-  <link rel="stylesheet" href="../../assets/css/turtlebot4.css?v=4">
+  <link rel="stylesheet" href="../../assets/css/turtlebot4.css?v=5">
   <link rel="preload" as="image" href="../../assets/images/projects/turtlebot4/patrol.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -129,7 +129,7 @@
           <div><dt>Straight-line distance</dt><dd>2.67 m</dd></div>
           <div><dt>Time to goal</dt><dd>15.1 s</dd></div>
         </dl>
-        <p>Distance and time come from one supervised run (S029), separate from the video. <a href="#results">See results ↓</a></p>
+        <p>Distance and time come from one supervised run (S029), separate from the video.</p>
       </div>
 
       <section class="tb-section" aria-labelledby="platform">
@@ -229,37 +229,6 @@
         </div>
       </div>
 
-      <details class="tb-diagnostic">
-        <summary>Why did the robot stay still when the interface said “ready”?</summary>
-        <p>DWB logs showed <strong>419 rejected candidate trajectories</strong>. The interface now checks the cost of the cell under the robot before allowing the operator to arm it.</p>
-      </details>
-
-      <section class="tb-section" id="results" aria-labelledby="results-title">
-        <p class="tb-label"><span>04</span> Results and limitations</p>
-        <h2 id="results-title">What the trials showed</h2>
-        <dl class="tb-results">
-          <div>
-            <dt>Physical robot<small>ROS 2 Humble</small></dt>
-            <dd>In run S029, Nav2 reported success after <strong>15.1 s</strong> with the goal <strong>2.67 m away in a straight line</strong>. The operator confirmed arrival. AMCL estimated a final offset of about 0.22 m within a 0.25 m tolerance. No independent pose measurement was available.</dd>
-          </div>
-          <div>
-            <dt>Online replanning<small>Physical robot</small></dt>
-            <dd>The S029 logs show successive plan updates reaching the controller. A separate trial (S031) confirmed route preview, PNG export and arrival after the operator pressed Go.</dd>
-          </div>
-          <div>
-            <dt>Obstacle avoidance<small>Humble simulation</small></dt>
-            <dd>In simulation, the robot reached its goal after a detour around a virtual obstacle. On the kinematic test bench, it cleared an obstacle introduced mid-run by about 4 cm. When another appeared too close, the simulation recorded contact.</dd>
-          </div>
-          <div>
-            <dt>Simulation<small>ROS 2 Jazzy</small></dt>
-            <dd>A synthetic scenario on the reference setup exercised SLAM, map loading and AMCL. Nav2 produced a 38-pose plan. Gazebo Harmonic also started successfully on this setup.</dd>
-          </div>
-          <div>
-            <dt>Replay<small>rosbag2 · SQLite3</small></dt>
-            <dd>The second mapping session yielded 1,948 scans in 253.5 s. An offline browser replay displayed four AMCL poses from a localization recording.</dd>
-          </div>
-        </dl>
-      </section>
       <a class="turtlebot-back" href="../projects.html">← All projects</a>
     </main>
   </div>

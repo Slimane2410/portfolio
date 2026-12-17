@@ -379,13 +379,6 @@
   font-size: 0.82rem;
 }
 
-.tb-metrics a {
-  color: var(--tb-accent);
-  white-space: nowrap;
-  font-weight: 700;
-  margin-left: 6px;
-}
-
 /* Patrol and hardware photographs */
 .tb-hardware, .tb-patrol, .tb-control {
   display: grid;
@@ -539,35 +532,9 @@
   font-size: 0.9rem;
 }
 
-.turtlebot-main .tb-diagnostic { margin-top: 28px; }
-.tb-diagnostic summary { text-wrap: balance; }
 .tb-control { grid-template-columns: 1fr 1fr; gap: var(--tb-space); }
+.tb-control + .turtlebot-back { margin-top: 32px; }
 .tb-control p { font-size: 0.95rem; }
-
-.tb-results > div {
-  display: grid;
-  grid-template-columns: 27% 1fr;
-  gap: 22px;
-  padding: 21px 0;
-  border-top: 1px solid var(--tb-line);
-}
-
-.tb-results dt {
-  color: var(--tb-ink);
-  font-weight: 700;
-  line-height: 1.45;
-}
-
-.tb-results small {
-  display: block;
-  color: var(--tb-accent);
-  margin-top: 5px;
-  font-weight: 600;
-}
-
-.tb-results dd { font-size: 0.95rem; }
-.tb-results { border-bottom: 1px solid var(--tb-line); }
-.tb-results:last-child { margin-bottom: 32px; }
 
 @media (max-width: 1024px) {
   .turtlebot-page .sidebar {
@@ -665,9 +632,7 @@
   .tb-hardware figure:first-child .tb-zoom { aspect-ratio: 1.6; }
   .tb-hardware figcaption { font-size: 0.84rem; }
   .tb-hardware strong { font-size: 0.98rem; }
-  .tb-control, .tb-results > div { grid-template-columns: minmax(0, 1fr); }
-  .tb-results > div { gap: 10px; }
-  .tb-results small { margin-top: 2px; }
+  .tb-control { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
