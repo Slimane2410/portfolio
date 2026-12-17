@@ -71,6 +71,6 @@ for (const link of document.querySelectorAll(".tb-zoom")) {
     if (!window.openLightbox || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     link.focus({ preventScroll: true });
-    window.openLightbox(link.querySelector("img"));
+    window.openLightbox({ src: link.href, alt: link.querySelector("img").alt });
   });
 }

@@ -149,6 +149,28 @@
   --inner: clamp(24px, 3.4vw, 50px);
 }
 
+.tb-hero {
+  grid-template-areas: "intro video";
+  grid-template-rows: auto;
+}
+
+.tb-context strong { color: #e5f1f3; font-weight: 600; }
+
+.tb-mvp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 26px;
+  color: var(--tb-mint);
+  border-bottom: 1px solid #a0efeb66;
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.tb-mvp-link:hover { border-color: currentColor; }
+.tb-hero .tb-mvp-link:focus-visible { outline-color: var(--tb-mint); }
+
 .tb-dark :is(h1, h2) { color: #f5fbfb; }
 .tb-dark p { color: #dae6eb; }
 .tb-dark .tb-label { color: var(--tb-mint); }
@@ -161,8 +183,10 @@
 .tb-dark :is(.tb-intro, .tb-copy) {
   grid-area: intro;
   align-self: center;
-  padding: var(--inner) var(--inner) 22px;
+  padding: var(--inner);
 }
+
+.tb-dark .tb-copy { padding-bottom: 22px; }
 
 .tb-intro h1 {
   font-size: clamp(2.6rem, 4.5vw, 4.8rem);
@@ -362,8 +386,8 @@
   margin-left: 6px;
 }
 
-/* Hardware and dashboard photographs */
-.tb-hardware, .tb-stills, .tb-dashboard, .tb-control {
+/* Patrol and hardware photographs */
+.tb-hardware, .tb-patrol, .tb-control {
   display: grid;
   gap: 18px;
   margin-top: 28px;
@@ -405,12 +429,12 @@
 .tb-hardware .tb-zoom { aspect-ratio: 1 / 1.21; }
 .tb-hardware figure:first-child .tb-zoom { aspect-ratio: 1.55 / 1.21; }
 .tb-hardware figure:last-child img { object-position: 50% 35%; }
-.tb-hardware figcaption, .tb-stills figcaption {
+.tb-hardware figcaption, .tb-patrol figcaption {
   padding-top: 12px;
   font-size: 0.9rem;
 }
 
-.tb-hardware strong {
+.tb-hardware strong, .tb-patrol strong {
   display: block;
   color: var(--tb-ink);
   font-size: 1.06rem;
@@ -464,36 +488,59 @@
 .tb-pair .tb-copy { grid-area: intro; }
 .tb-steps details + details { margin-top: 0; border-top: 0; }
 
-.tb-dashboard {
-  grid-template-columns: minmax(0, 1fr) 54%;
-  align-items: center;
-  gap: var(--tb-space);
+/* MVP demonstration and navigation */
+.tb-patrol {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
 }
 
-.tb-dashboard ol {
-  margin: 0;
-  padding-left: 1.5rem;
+.tb-patrol .tb-zoom { aspect-ratio: 1050 / 760; }
+.tb-patrol strong { font-size: 1.15rem; }
+.tb-patrol figcaption { font-size: 0.96rem; }
+
+.tb-mvp {
+  display: grid;
+  grid-template-columns: 39% minmax(0, 1fr);
+  grid-template-areas: "video intro" "video chapters" "caption caption";
+  column-gap: var(--tb-space);
+  border-top: 1px solid var(--tb-line);
+  padding-top: var(--tb-space);
 }
 
-.tb-dashboard li { padding-left: 8px; }
-.tb-dashboard li::marker { color: var(--tb-accent); font-weight: 700; }
-.tb-dashboard li + li { margin-top: 18px; }
-.tb-dashboard h3 { font-size: 1rem; margin-bottom: 4px; }
-.tb-dashboard p { font-size: 0.93rem; }
-.tb-dashboard code { color: #045a60; overflow-wrap: anywhere; }
-.tb-stills { grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
-.tb-stills figcaption { font-weight: 600; }
-
-.tb-diagnostic {
-  margin-top: 30px;
-  padding: clamp(22px, 3vw, 38px);
-  background: #e4f3f2;
-  border-left: 4px solid #14787c;
-  border-radius: 0 12px 12px 0;
+.tb-mvp .tb-intro {
+  grid-area: intro;
+  align-self: end;
 }
 
-.tb-diagnostic p { max-width: 82ch; color: #274c52; }
-.tb-diagnostic h3 { text-wrap: balance; }
+.tb-mvp .tb-chapters {
+  align-self: start;
+  padding: 26px 0 0;
+}
+
+.tb-mvp .tb-chapters button {
+  color: var(--tb-ink);
+  border-color: var(--tb-line);
+}
+
+.tb-mvp .tb-chapters button span { color: var(--tb-accent); }
+.tb-mvp .tb-chapters button:is(:hover, [aria-current]) {
+  color: var(--tb-accent);
+  background: #e2f2f1;
+}
+
+.tb-mvp .tb-interface {
+  grid-area: caption;
+  margin-top: 18px;
+  font-size: 0.94rem;
+}
+
+.tb-film #mapping-caption {
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+
+.turtlebot-main .tb-diagnostic { margin-top: 28px; }
+.tb-diagnostic summary { text-wrap: balance; }
 .tb-control { grid-template-columns: 1fr 1fr; gap: var(--tb-space); }
 .tb-control p { font-size: 0.95rem; }
 
@@ -519,9 +566,9 @@
 }
 
 .tb-results dd { font-size: 0.95rem; }
-.tb-results + details { margin-top: 0; }
-.tb-credit p { max-width: 76ch; margin-bottom: 14px; }
-.tb-credit .turtlebot-back { margin: 32px 0 0; }
+.tb-results { border-bottom: 1px solid var(--tb-line); }
+.tb-results:last-child { margin-bottom: 32px; }
+
 @media (max-width: 1024px) {
   .turtlebot-page .sidebar {
     display: grid;
@@ -572,8 +619,8 @@
   .tb-dark { --inner: 24px; }
   .tb-intro h1 { font-size: 2.75rem; }
   .tb-intro .tb-context { margin-top: 12px; }
-  .tb-dashboard { grid-template-columns: minmax(0, 1fr) 46%; }
-  .tb-stills { grid-template-columns: 1fr; max-width: 204px; justify-self: center; }
+  .tb-mvp h2 { font-size: 1.95rem; }
+  .tb-mvp-link { margin-top: 14px; }
 }
 
 @media (max-width: 700px) {
@@ -587,6 +634,21 @@
     --inner: 20px;
   }
 
+  .tb-hero { grid-template-areas: "intro" "video"; }
+  .tb-hero .tb-play:not([hidden]) {
+    align-items: start;
+    background: linear-gradient(#070f1766, transparent 32%);
+  }
+  .tb-mvp-link { margin-top: 10px; font-size: 0.88rem; }
+  .tb-patrol { grid-template-columns: 1fr; gap: 22px; }
+  .tb-mvp {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "video" "chapters" "caption";
+    grid-template-rows: auto;
+  }
+  .tb-mvp .tb-film { margin-top: 20px; }
+  .tb-mvp .tb-chapters { padding-top: 8px; }
+  .tb-mvp .tb-interface { margin-top: 12px; }
   .tb-dark .tb-label { margin-bottom: 12px; font-size: 0.66rem; }
   .tb-intro h1 { font-size: clamp(2.2rem, 11vw, 3.75rem); margin-bottom: 13px; }
   .tb-intro .tb-context { margin-top: 12px; font-size: 0.75rem; }
@@ -601,9 +663,9 @@
   .tb-hardware { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
   .tb-hardware figure:first-child { grid-column: 1 / -1; }
   .tb-hardware figure:first-child .tb-zoom { aspect-ratio: 1.6; }
-  .tb-hardware figcaption, .tb-stills figcaption { font-size: 0.84rem; }
+  .tb-hardware figcaption { font-size: 0.84rem; }
   .tb-hardware strong { font-size: 0.98rem; }
-  .tb-dashboard, .tb-control, .tb-results > div { grid-template-columns: minmax(0, 1fr); }
+  .tb-control, .tb-results > div { grid-template-columns: minmax(0, 1fr); }
   .tb-results > div { gap: 10px; }
   .tb-results small { margin-top: 2px; }
 }

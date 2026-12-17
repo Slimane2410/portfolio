@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I mapped a room with LiDAR and built a web interface to preview routes and send Nav2 goals to a TurtleBot 4 Lite running ROS 2 Humble.">
+  <meta name="description" content="From LiDAR SLAM to autonomous patrol on a TurtleBot 4 Lite. Robot demonstrations, ROS 2 and Nav2 navigation, AMCL localization and computer vision with YOLOv8n.">
   <meta name="theme-color" content="#111827">
-  <title>TurtleBot 4 Lite · Autonomous Navigation | Slimane Aouanouk</title>
+  <title>TurtleBot 4 Lite · Autonomous Patrol and SLAM | Slimane Aouanouk</title>
   <link rel="alternate" hreflang="en" href="../../en/projects/turtlebot4.html">
   <link rel="alternate" hreflang="fr" href="../../fr/projects/turtlebot4.html">
   <link rel="alternate" hreflang="x-default" href="../../en/projects/turtlebot4.html">
   <link rel="stylesheet" href="../../assets/css/style.css?v=11">
-  <link rel="stylesheet" href="../../assets/css/turtlebot4.css?v=3">
-  <link rel="preload" as="image" href="../../assets/images/projects/turtlebot4/demo.webp">
+  <link rel="stylesheet" href="../../assets/css/turtlebot4.css?v=4">
+  <link rel="preload" as="image" href="../../assets/images/projects/turtlebot4/patrol.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap">
@@ -59,10 +59,50 @@
 
       <header class="tb-hero tb-dark" data-film>
         <div class="tb-intro">
-          <p class="tb-label">Mobile robotics <span>·</span> ROS 2 Humble + Nav2</p>
+          <p class="tb-label">Autonomous Patrol &amp; Mobile Robotics</p>
           <h1>TurtleBot 4 Lite</h1>
-          <p class="tb-lead">I mapped a room with LiDAR and built a web interface to pick a destination, preview the route and send the robot on its way.</p>
-          <p class="tb-context">PLAN project · SAR master’s program · Sorbonne Université<br><time datetime="2026-12">December 2026</time></p>
+          <p class="tb-lead">The TurtleBot patrols a mapped environment, navigates between checkpoints and reacts to human presence using computer vision, LiDAR and potential field navigation.</p>
+          <p class="tb-context"><strong>Group project · 3 people · Sorbonne Université</strong><br>PLAN project · SAR master’s program · December 2026</p>
+          <a class="tb-mvp-link" href="#mvp">Explore my MVP <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="tb-film">
+          <div class="tb-screen">
+            <video width="800" height="1000" controls muted playsinline preload="none" poster="../../assets/images/projects/turtlebot4/patrol.webp" aria-label="TurtleBot patrol and route map" aria-describedby="patrol-caption" src="../../assets/videos/projects/turtlebot4/patrol.mp4">
+              <a href="../../assets/videos/projects/turtlebot4/patrol.mp4">TurtleBot patrol and route map</a>
+            </video>
+            <button type="button" class="tb-play" hidden aria-label="Play video · TurtleBot patrol and route map">
+              <span>Play demo <small>00:12</small></span>
+            </button>
+          </div>
+          <figcaption class="tb-sr" id="patrol-caption">The robot moves across the room. A close-up of the map shows checkpoints and field arrows. The final shot shows the robot turning with its light ring green.</figcaption>
+        </figure>
+      </header>
+
+      <div class="tb-patrol">
+        <figure>
+          <a class="tb-zoom" href="../../assets/images/projects/turtlebot4/field.webp" aria-label="Enlarge · Potential field editor showing connected checkpoints on the room map.">
+            <img src="../../assets/images/projects/turtlebot4/field-small.webp" width="1050" height="760" loading="lazy" decoding="async" alt="Potential field editor showing connected checkpoints on the room map.">
+          </a>
+          <figcaption>
+            <strong>Potential field navigation</strong>
+            AMCL localizes the robot on the LiDAR map. A* connects the patrol checkpoints. The field arrows show how to reach the point marked MIN.
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="tb-zoom" href="../../assets/images/projects/turtlebot4/dashboard.webp" aria-label="Enlarge · Full dashboard with map and controls">
+            <img src="../../assets/images/projects/turtlebot4/dashboard-small.webp" width="1050" height="760" loading="lazy" decoding="async" alt="Dashboard in manual mode showing a bounding box around a person and patrol controls.">
+          </a>
+          <figcaption>
+            <strong>Vision &amp; supervision</strong>
+            YOLOv8n runs in the browser. During patrol, two consecutive detections trigger a stop and an alert. This screenshot shows a detection in manual mode.
+          </figcaption>
+        </figure>
+      </div>
+
+      <section id="mvp" class="tb-section tb-mvp" aria-labelledby="mvp-title" data-film>
+        <div class="tb-intro">
+          <h2 id="mvp-title">My MVP — From LiDAR mapping to autonomous navigation</h2>
+          <p>I built the MVP from end to end, with a particular focus on SLAM, localization and autonomous navigation.</p>
         </div>
         <figure class="tb-film">
           <div class="tb-screen">
@@ -80,7 +120,8 @@
           <button type="button" data-seek="17"><span>00:17</span>Robot in motion</button>
           <button type="button" data-seek="30.7"><span>00:30</span>Arrival confirmed</button>
         </div>
-      </header>
+        <p class="tb-interface">The Python and JavaScript web interface lets the operator select a destination on the map, preview the Nav2 route and confirm departure.</p>
+      </section>
 
       <div class="tb-metrics">
         <dl>
@@ -94,13 +135,13 @@
       <section class="tb-section" aria-labelledby="platform">
         <p class="tb-label"><span>01</span> Platform</p>
         <h2 id="platform">Getting to know the robot</h2>
-        <p class="tb-summary">Matéo and I wanted to send the robot to a point in the room from a browser without having to map the room every time we started it.</p>
+        <p class="tb-summary">The MVP reuses a saved map so the robot can navigate the room without remapping it at every start.</p>
         <div class="tb-hardware">
           <figure>
             <a class="tb-zoom" href="../../assets/images/projects/turtlebot4/robot.webp" aria-label="Enlarge image · The TurtleBot 4 Lite between two rows of clear bins at the start of the project.">
               <img src="../../assets/images/projects/turtlebot4/robot.webp" srcset="../../assets/images/projects/turtlebot4/robot-small.webp 640w, ../../assets/images/projects/turtlebot4/robot.webp 1280w" sizes="(max-width: 700px) 95vw, 40vw" width="1280" height="1120" loading="lazy" decoding="async" alt="The TurtleBot 4 Lite between two rows of clear bins at the start of the project.">
             </a>
-            <figcaption><strong>iRobot Create 3</strong>The mobile base executes velocity commands and supplies odometry. I used that native motion estimate throughout the demo.</figcaption>
+            <figcaption><strong>iRobot Create 3</strong>The mobile base executes velocity commands. Its onboard odometry estimates the robot’s motion.</figcaption>
           </figure>
           <figure>
             <a class="tb-zoom" href="../../assets/images/projects/turtlebot4/lidar.webp" aria-label="Enlarge image · Rotating LiDAR on the upper deck.">
@@ -116,8 +157,8 @@
           </figure>
         </div>
         <details>
-          <summary>My Linux and ROS 2 setup</summary>
-          <p>I used SSH from an Ubuntu ARM64 VM in UTM to access the robot. An Ubuntu 22.04 Docker container kept ROS 2 Humble separate from my Jazzy setup. I checked Fast DDS communication and inspected scans and odometry in RViz2. We tracked changes with Git in a private GitHub repository.</p>
+          <summary>Linux and ROS 2 setup</summary>
+          <p>An Ubuntu ARM64 VM in UTM provides SSH access to the robot. An Ubuntu 22.04 Docker container isolates ROS 2 Humble from the Jazzy setup. Fast DDS handles communication and RViz2 displays scans and odometry. A private GitHub repository tracks changes with Git.</p>
         </details>
       </section>
 
@@ -125,19 +166,19 @@
         <div class="tb-copy">
           <p class="tb-label"><span>02</span> Mapping and localization</p>
           <h2 id="mapping-title">From the first scan to a map</h2>
-          <p>I drove the robot around the room with the keyboard. On screen, walls take shape as the LiDAR sweeps new areas.</p>
+          <p>As the operator drives the robot, each turn reveals more of the room. SLAM estimates the robot’s pose while building the map from LiDAR scans and odometry.</p>
           <div class="tb-steps">
             <details>
               <summary>Aligning measurements with TF2</summary>
-              <p>To place each scan, I needed the LiDAR pose at the time of measurement. I checked the TF2 transforms between the sensor, base, odometry and map frames.</p>
+              <p>TF2 connects the LiDAR, base, odometry and map frames. Placing each scan correctly requires transforms at the time of measurement.</p>
             </details>
             <details open>
               <summary>Building the grid with SLAM Toolbox</summary>
-              <p>SLAM Toolbox combines scans and odometry to mark cells as free, occupied or unknown. I saved the selected <strong>236 × 231 cell</strong> grid as a PGM file, with its origin and 5 cm resolution in YAML.</p>
+              <p>SLAM Toolbox distinguishes free, occupied and unknown cells. The PGM file stores the <strong>236 × 231 cell</strong> grid. A YAML file records its origin and 5 cm resolution.</p>
             </details>
             <details>
               <summary>Localizing on the map with AMCL</summary>
-              <p>I stopped SLAM, reloaded the map and set an initial pose in RViz2. AMCL’s particle filter refines that estimate using LiDAR and odometry. With the robot stationary, I checked that scans lined up with walls.</p>
+              <p>Once the map is reloaded, AMCL takes over from SLAM. An initial pose in RViz2 gives the particle filter a starting point. With the robot stationary, scan alignment with the walls provides a visual check on localization.</p>
             </details>
           </div>
         </div>
@@ -150,48 +191,13 @@
               <span>Play demo <small>00:40</small></span>
             </button>
           </div>
-          <figcaption id="mapping-caption" class="tb-sr">The grid expands in the browser during teleoperation. The robot then explores the area around the toolbox.</figcaption>
+          <figcaption id="mapping-caption">Our professor testing the live mapping system during the project demonstration.</figcaption>
         </figure>
-      </section>
-
-      <section class="tb-section" aria-labelledby="interface-title">
-        <p class="tb-label"><span>03</span> Human–robot interaction</p>
-        <h2 id="interface-title">One click to plan, another to go</h2>
-        <p class="tb-summary">In the Python and JavaScript interface, I separated route planning from the start command so the operator could check the path before the robot moved.</p>
-        <div class="tb-dashboard">
-          <ol>
-            <li><h3>Pick a point</h3><p>A click on the map requests a path to the goal from Nav2 through <code>ComputePathToPose</code>.</p></li>
-            <li><h3>Review the route</h3><p>The blue route can be exported as a PNG. The preview expires after 10 seconds or if the pose changes too much.</p></li>
-            <li><h3>Confirm with Go</h3><p>The interface confirms the robot is stationary and checks its pose, the map revision and the cost of the starting cell before sending <code>NavigateToPose</code>.</p></li>
-          </ol>
-          <div class="tb-stills">
-            <figure>
-              <a class="tb-zoom" href="../../assets/images/projects/turtlebot4/preview.webp" aria-label="Enlarge image · Blue route preview from the robot pose to the red goal.">
-                <img src="../../assets/images/projects/turtlebot4/preview.webp" width="746" height="700" loading="lazy" decoding="async" alt="Blue route preview from the robot pose to the red goal.">
-              </a>
-              <figcaption>Route ready</figcaption>
-            </figure>
-            <figure>
-              <a class="tb-zoom" href="../../assets/images/projects/turtlebot4/arrival.webp" aria-label="Enlarge image · Browser reporting arrival after the robot moves.">
-                <img src="../../assets/images/projects/turtlebot4/arrival.webp" width="746" height="700" loading="lazy" decoding="async" alt="Browser reporting arrival after the robot moves.">
-              </a>
-              <figcaption>Goal reached</figcaption>
-            </figure>
-          </div>
-        </div>
-        <details>
-          <summary>From the browser to ROS 2</summary>
-          <p>The browser queries a Python HTTP server. JavaScript draws the map, pose and route on Canvas alongside battery and robot status. On the ROS 2 side, rclpy receives data and sends actions. I also integrated YAML/PGM map selection and file hash checks.</p>
-        </details>
-        <aside class="tb-diagnostic">
-          <h3>The browser said “ready”. Why wasn’t the robot moving?</h3>
-          <p>I found <strong>419 rejected candidate trajectories</strong> in the controller logs. The readiness check had missed the cost of the cell under the robot. I added that check before allowing the operator to arm the system.</p>
-        </aside>
       </section>
 
       <section class="tb-section tb-pair tb-dark" aria-labelledby="obstacle-title" data-film>
         <div class="tb-copy">
-          <p class="tb-label"><span>04</span> Autonomous navigation</p>
+          <p class="tb-label"><span>03</span> Autonomous navigation</p>
           <h2 id="obstacle-title">Around the toolbox</h2>
           <p>The black and yellow toolbox is already in place as the robot approaches. It changes heading, passes around the near end and continues on the other side.</p>
         </div>
@@ -223,8 +229,13 @@
         </div>
       </div>
 
+      <details class="tb-diagnostic">
+        <summary>Why did the robot stay still when the interface said “ready”?</summary>
+        <p>DWB logs showed <strong>419 rejected candidate trajectories</strong>. The interface now checks the cost of the cell under the robot before allowing the operator to arm it.</p>
+      </details>
+
       <section class="tb-section" id="results" aria-labelledby="results-title">
-        <p class="tb-label"><span>05</span> Results and limitations</p>
+        <p class="tb-label"><span>04</span> Results and limitations</p>
         <h2 id="results-title">What the trials showed</h2>
         <dl class="tb-results">
           <div>
@@ -233,36 +244,26 @@
           </div>
           <div>
             <dt>Online replanning<small>Physical robot</small></dt>
-            <dd>The S029 logs show successive plan updates reaching the controller. In a separate trial (S031), I verified the route preview, PNG export and arrival after pressing Go.</dd>
+            <dd>The S029 logs show successive plan updates reaching the controller. A separate trial (S031) confirmed route preview, PNG export and arrival after the operator pressed Go.</dd>
           </div>
           <div>
             <dt>Obstacle avoidance<small>Humble simulation</small></dt>
-            <dd>In simulation, the robot reached its goal after a detour around a virtual obstacle. On the kinematic test bench, it cleared an obstacle introduced mid-run by about 4 cm. When another appeared too close, the simulation recorded contact. Matéo ran these tests to explore the limits of online corrections.</dd>
+            <dd>In simulation, the robot reached its goal after a detour around a virtual obstacle. On the kinematic test bench, it cleared an obstacle introduced mid-run by about 4 cm. When another appeared too close, the simulation recorded contact.</dd>
           </div>
           <div>
             <dt>Simulation<small>ROS 2 Jazzy</small></dt>
-            <dd>A synthetic scenario on the reference setup exercised SLAM, map loading and AMCL. Nav2 produced a 38-pose plan. We also verified that Gazebo Harmonic started.</dd>
+            <dd>A synthetic scenario on the reference setup exercised SLAM, map loading and AMCL. Nav2 produced a 38-pose plan. Gazebo Harmonic also started successfully on this setup.</dd>
           </div>
           <div>
             <dt>Replay<small>rosbag2 · SQLite3</small></dt>
-            <dd>The second mapping session yielded 1,948 scans over 253.5 s. To check the display offline, I also replayed four AMCL poses exported from a localization recording in the browser.</dd>
+            <dd>The second mapping session yielded 1,948 scans in 253.5 s. An offline browser replay displayed four AMCL poses from a localization recording.</dd>
           </div>
         </dl>
-        <details>
-          <summary>After the lab sessions · Checking maps in C++17</summary>
-          <p>I wrote a command-line utility to check PGM P5 map dimensions, the exact pixel count and grayscale levels. Built with GCC 13, it passed 22 offline checks and runs independently of ROS 2. The web interface had 25 separate tests.</p>
-        </details>
       </section>
-
-      <section class="tb-section tb-credit" aria-labelledby="contribution">
-        <h2 id="contribution">My role in the project</h2>
-        <p>I handled mapping, localization and integration of the operator interface. Debugging the blocked start taught me to check pose consistency, path validity and the robot’s ability to make its first move separately.</p>
-        <p>Matéo configured Nav2, planning, control and costmaps, and ran the obstacle avoidance trials. I adapted ideas from his keyboard control and return-to-base prototypes for the interface.</p>
-        <a class="turtlebot-back" href="../projects.html">← All projects</a>
-      </section>
+      <a class="turtlebot-back" href="../projects.html">← All projects</a>
     </main>
   </div>
   <script src="../../assets/js/script.js?v=11"></script>
-  <script type="module" src="../../assets/js/turtlebot4.mjs?v=3"></script>
+  <script type="module" src="../../assets/js/turtlebot4.mjs?v=4"></script>
 </body>
 </html>
