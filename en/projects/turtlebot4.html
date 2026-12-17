@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="fr" href="../../fr/projects/turtlebot4.html">
   <link rel="alternate" hreflang="x-default" href="../../en/projects/turtlebot4.html">
   <link rel="stylesheet" href="../../assets/css/style.css?v=11">
-  <link rel="stylesheet" href="../../assets/css/turtlebot4.css?v=5">
+  <link rel="stylesheet" href="../../assets/css/turtlebot4.css?v=6">
   <link rel="preload" as="image" href="../../assets/images/projects/turtlebot4/patrol.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,6 +123,24 @@
         <p class="tb-interface">The Python and JavaScript web interface lets the operator select a destination on the map, preview the Nav2 route and confirm departure.</p>
       </section>
 
+      <div class="tb-flow">
+        <section>
+          <h3>Mapping</h3>
+          <ol>
+            <li><strong>Teleoperate the robot</strong><span>Drive through the room to record LiDAR scans and odometry.</span></li>
+            <li><strong>Build and save the map</strong><span>SLAM Toolbox combines these measurements to build a reusable 2D map.</span></li>
+          </ol>
+        </section>
+        <span class="tb-flow-arrow" aria-hidden="true"></span>
+        <section>
+          <h3>Navigation</h3>
+          <ol>
+            <li><strong>Reload the map and localize</strong><span>AMCL compares LiDAR scans with the map to estimate the robot’s pose.</span></li>
+            <li><strong>Select a goal in the browser</strong><span>After confirmation, Nav2 follows the route and adjusts it to avoid obstacles.</span></li>
+          </ol>
+        </section>
+      </div>
+
       <div class="tb-metrics">
         <dl>
           <div><dt>Map resolution</dt><dd>5 cm</dd></div>
@@ -158,6 +176,7 @@
         </div>
         <details>
           <summary>Linux and ROS 2 setup</summary>
+          <p>I built the ROS 2 navigation stack in Python and C++ on Linux.</p>
           <p>An Ubuntu ARM64 VM in UTM provides SSH access to the robot. An Ubuntu 22.04 Docker container isolates ROS 2 Humble from the Jazzy setup. Fast DDS handles communication and RViz2 displays scans and odometry. A private GitHub repository tracks changes with Git.</p>
         </details>
       </section>

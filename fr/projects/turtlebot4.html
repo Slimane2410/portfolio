@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="fr" href="../../fr/projects/turtlebot4.html">
   <link rel="alternate" hreflang="x-default" href="../../en/projects/turtlebot4.html">
   <link rel="stylesheet" href="../../assets/css/style.css?v=11">
-  <link rel="stylesheet" href="../../assets/css/turtlebot4.css?v=5">
+  <link rel="stylesheet" href="../../assets/css/turtlebot4.css?v=6">
   <link rel="preload" as="image" href="../../assets/images/projects/turtlebot4/patrol.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -121,6 +121,24 @@
         <p class="tb-interface">L’interface Web en Python et JavaScript permet de choisir une destination sur la carte, de prévisualiser le trajet calculé par Nav2 et de confirmer le départ.</p>
       </section>
 
+      <div class="tb-flow">
+        <section>
+          <h3>Cartographie</h3>
+          <ol>
+            <li><strong>Téléopérer le robot</strong><span>Parcourir la salle au clavier pour enregistrer les scans LiDAR et l’odométrie.</span></li>
+            <li><strong>Construire et sauvegarder la carte</strong><span>SLAM Toolbox combine ces mesures pour créer une carte 2D réutilisable.</span></li>
+          </ol>
+        </section>
+        <span class="tb-flow-arrow" aria-hidden="true"></span>
+        <section>
+          <h3>Navigation</h3>
+          <ol>
+            <li><strong>Recharger la carte et se localiser</strong><span>AMCL compare les scans LiDAR à la carte pour estimer la position et l’orientation du robot.</span></li>
+            <li><strong>Choisir une destination dans le navigateur</strong><span>Après confirmation, Nav2 suit le trajet et l’adapte aux obstacles.</span></li>
+          </ol>
+        </section>
+      </div>
+
       <div class="tb-metrics">
         <dl>
           <div><dt>Résolution de la carte</dt><dd>5 cm</dd></div>
@@ -156,6 +174,7 @@
         </div>
         <details>
           <summary>Environnement Linux et ROS 2</summary>
+          <p>J’ai développé la pile de navigation ROS 2 en Python et C++ sous Linux.</p>
           <p>Une VM Ubuntu ARM64 sous UTM permet d’accéder au robot en SSH. Un conteneur Docker Ubuntu 22.04 isole ROS 2 Humble de l’environnement Jazzy. Fast DDS assure les échanges et RViz2 affiche les scans et l’odométrie. Le code est versionné avec Git sur un dépôt GitHub privé.</p>
         </details>
       </section>
